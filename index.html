@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Best B1 – Từ Vựng Unit 7–12</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --u7: #4f7cff;
+    --u8: #ff6b6b;
+    --u9: #ffc107;
+    --u10: #22c55e;
+    --u11: #a855f7;
+    --u12: #f97316;
+    --text: #1e1e2e;
+    --sub: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #4f7cff 0%, #a855f7 100%);
+    color: white;
+    padding: 40px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 260px; height: 260px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  header h1 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    position: relative; z-index: 1;
+  }
+  header p {
+    margin-top: 8px;
+    font-size: 1rem;
+    opacity: 0.85;
+    position: relative; z-index: 1;
+  }
+
+  /* Unit nav tabs */
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 20px 16px 12px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-btn {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 2px solid;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+  }
+  .nav-btn[data-unit="7"]  { border-color: var(--u7); color: var(--u7); }
+  .nav-btn[data-unit="8"]  { border-color: var(--u8); color: var(--u8); }
+  .nav-btn[data-unit="9"]  { border-color: var(--u9); color: #b8860b; border-color: #e6a800; }
+  .nav-btn[data-unit="10"] { border-color: var(--u10); color: #16a34a; }
+  .nav-btn[data-unit="11"] { border-color: var(--u11); color: var(--u11); }
+  .nav-btn[data-unit="12"] { border-color: var(--u12); color: var(--u12); }
+  .nav-btn:hover, .nav-btn.active { color: white !important; }
+  .nav-btn[data-unit="7"]:hover,  .nav-btn[data-unit="7"].active  { background: var(--u7); }
+  .nav-btn[data-unit="8"]:hover,  .nav-btn[data-unit="8"].active  { background: var(--u8); }
+  .nav-btn[data-unit="9"]:hover,  .nav-btn[data-unit="9"].active  { background: #e6a800; border-color: #e6a800; }
+  .nav-btn[data-unit="10"]:hover, .nav-btn[data-unit="10"].active { background: var(--u10); }
+  .nav-btn[data-unit="11"]:hover, .nav-btn[data-unit="11"].active { background: var(--u11); }
+  .nav-btn[data-unit="12"]:hover, .nav-btn[data-unit="12"].active { background: var(--u12); }
+
+  /* Search */
+  .search-wrap {
+    max-width: 500px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--border);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input:focus { border-color: #4f7cff; }
+
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* Unit section */
+  .unit-section { margin-bottom: 48px; }
+  .unit-section.hidden { display: none; }
+
+  .unit-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .unit-badge {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 999px;
+    color: white;
+    letter-spacing: 0.5px;
+  }
+  .unit-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  .u7 .unit-badge, .u7 .unit-title { background: var(--u7); color: var(--u7); }
+  .u7 .unit-badge { color: white; background: var(--u7); }
+  .u7 .unit-title { background: none; }
+  .u8 .unit-badge { background: var(--u8); }
+  .u8 .unit-title { color: var(--u8); }
+  .u9 .unit-badge { background: #e6a800; }
+  .u9 .unit-title { color: #b8860b; }
+  .u10 .unit-badge { background: var(--u10); }
+  .u10 .unit-title { color: #16a34a; }
+  .u11 .unit-badge { background: var(--u11); }
+  .u11 .unit-title { color: var(--u11); }
+  .u12 .unit-badge { background: var(--u12); }
+  .u12 .unit-title { color: var(--u12); }
+
+  /* Topic card */
+  .topic-card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .topic-header {
+    padding: 14px 20px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.2px;
+  }
+  .u7  .topic-header { background: #eef2ff; color: var(--u7); }
+  .u8  .topic-header { background: #fff5f5; color: var(--u8); }
+  .u9  .topic-header { background: #fffbeb; color: #92700a; }
+  .u10 .topic-header { background: #f0fdf4; color: #15803d; }
+  .u11 .topic-header { background: #faf5ff; color: var(--u11); }
+  .u12 .topic-header { background: #fff7ed; color: var(--u12); }
+
+  /* Word table */
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--sub);
+    background: #f9fafb;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 11px 16px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f9fafb; }
+
+  .word-en { font-weight: 700; color: var(--text); }
+  .word-type {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .word-vi { color: #374151; font-weight: 600; }
+  .word-ex { color: var(--sub); font-style: italic; font-size: 0.82rem; }
+
+  /* Type badges */
+  .type-n   { background: #dbeafe; color: #1d4ed8; }
+  .type-v   { background: #dcfce7; color: #15803d; }
+  .type-adj { background: #fef9c3; color: #92700a; }
+  .type-adv { background: #ede9fe; color: #7c3aed; }
+  .type-phr { background: #ffe4e6; color: #be123c; }
+
+  /* Hidden word for quiz */
+  .hide-vi .word-vi { 
+    background: #e5e7eb; 
+    color: transparent; 
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+  }
+  .hide-vi .word-vi:hover { background: #d1d5db; }
+  .hide-vi .word-vi.revealed { background: transparent; color: #374151; }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+    align-items: center;
+  }
+  .ctrl-btn {
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text);
+  }
+  .ctrl-btn:hover { background: #f3f4f6; }
+  .ctrl-btn.on { background: #4f7cff; color: white; border-color: #4f7cff; }
+
+  .count-badge {
+    margin-left: auto;
+    font-size: 0.82rem;
+    color: var(--sub);
+    font-weight: 600;
+  }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 40px;
+    color: var(--sub);
+    font-size: 1rem;
+    font-weight: 600;
+    display: none;
+  }
+  .no-results.show { display: block; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+    .unit-title { font-size: 1.1rem; }
+    th:nth-child(3), td:nth-child(3) { display: none; }
+    td { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 Personal Best B1 – Từ Vựng Ôn Tập</h1>
+  <p>Unit 7 – 12 · Có nghĩa tiếng Việt · Nhấn vào nghĩa để kiểm tra</p>
+</header>
+
+<nav class="nav">
+  <button class="nav-btn active" data-unit="all">Tất cả</button>
+  <button class="nav-btn" data-unit="7">Unit 7 – City Living</button>
+  <button class="nav-btn" data-unit="8">Unit 8 – Food</button>
+  <button class="nav-btn" data-unit="9">Unit 9 – Money</button>
+  <button class="nav-btn" data-unit="10">Unit 10 – Sports</button>
+  <button class="nav-btn" data-unit="11">Unit 11 – At Home</button>
+  <button class="nav-btn" data-unit="12">Unit 12 – Relationships</button>
+</nav>
+
+<div class="search-wrap">
+  <input type="text" id="searchInput" placeholder="🔍 Tìm từ vựng tiếng Anh hoặc tiếng Việt…">
+</div>
+
+<main>
+  <div class="controls">
+    <button class="ctrl-btn" id="quizToggle">🙈 Ẩn nghĩa tiếng Việt (ôn tập)</button>
+    <span class="count-badge" id="wordCount"></span>
+  </div>
+  <div class="no-results" id="noResults">Không tìm thấy từ nào phù hợp 😅</div>
+
+<!-- ========================= UNIT 7 ========================= -->
+<section class="unit-section u7" data-unit="7">
+  <div class="unit-header">
+    <span class="unit-badge">UNIT 7</span>
+    <h2 class="unit-title">🏙️ City Living</h2>
+  </div>
+
+  <div class="topic-card u7">
+    <div class="topic-header">🏗️ City Features – Đặc điểm thành phố</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">apartment building</span><span class="word-type type-n">n</span></td><td class="word-vi">tòa chung cư</td><td class="word-ex">There are many apartment buildings in the city center.</td></tr>
+        <tr><td><span class="word-en">bench</span><span class="word-type type-n">n</span></td><td class="word-vi">ghế dài / ghế công viên</td><td class="word-ex">We sat on a bench in the park.</td></tr>
+        <tr><td><span class="word-en">bike lane</span><span class="word-type type-n">n</span></td><td class="word-vi">làn đường dành cho xe đạp</td><td class="word-ex">The bike lane makes cycling safer.</td></tr>
+        <tr><td><span class="word-en">bridge</span><span class="word-type type-n">n</span></td><td class="word-vi">cầu (bắc qua sông)</td><td class="word-ex">We crossed the bridge over the river.</td></tr>
+        <tr><td><span class="word-en">crosswalk</span><span class="word-type type-n">n</span></td><td class="word-vi">vạch sang đường / lối đi bộ qua đường</td><td class="word-ex">Always use the crosswalk to cross the street.</td></tr>
+        <tr><td><span class="word-en">fountain</span><span class="word-type type-n">n</span></td><td class="word-vi">đài phun nước</td><td class="word-ex">There's a beautiful fountain in the square.</td></tr>
+        <tr><td><span class="word-en">intersection</span><span class="word-type type-n">n</span></td><td class="word-vi">ngã tư / giao lộ</td><td class="word-ex">Turn left at the next intersection.</td></tr>
+        <tr><td><span class="word-en">sidewalk</span><span class="word-type type-n">n</span></td><td class="word-vi">vỉa hè</td><td class="word-ex">Walk on the sidewalk, not on the road.</td></tr>
+        <tr><td><span class="word-en">statue</span><span class="word-type type-n">n</span></td><td class="word-vi">bức tượng</td><td class="word-ex">There is a famous statue in the city center.</td></tr>
+        <tr><td><span class="word-en">street sign</span><span class="word-type type-n">n</span></td><td class="word-vi">biển tên đường</td><td class="word-ex">I couldn't find the street sign anywhere.</td></tr>
+        <tr><td><span class="word-en">streetlight</span><span class="word-type type-n">n</span></td><td class="word-vi">đèn đường</td><td class="word-ex">The streetlights came on at dusk.</td></tr>
+        <tr><td><span class="word-en">traffic lights</span><span class="word-type type-n">n</span></td><td class="word-vi">đèn giao thông</td><td class="word-ex">Stop when the traffic lights are red.</td></tr>
+        <tr><td><span class="word-en">trash can</span><span class="word-type type-n">n</span></td><td class="word-vi">thùng rác</td><td class="word-ex">Throw your garbage in the trash can.</td></tr>
+        <tr><td><span class="word-en">tunnel</span><span class="word-type type-n">n</span></td><td class="word-vi">đường hầm</td><td class="word-ex">The train went through a long tunnel.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="topic-card u7">
+    <div class="topic-header">🚌 Transportation – Phương tiện đi lại</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">arrive on time</span><span class="word-type type-phr">phr</span></td><td class="word-vi">đến đúng giờ</td><td class="word-ex">The bus arrived on time today.</td></tr>
+        <tr><td><span class="word-en">commuter</span><span class="word-type type-n">n</span></td><td class="word-vi">người đi làm hằng ngày bằng phương tiện công cộng</td><td class="word-ex">Millions of commuters use the subway every day.</td></tr>
+        <tr><td><span class="word-en">delayed</span><span class="word-type type-adj">adj</span></td><td class="word-vi">bị trễ / bị hoãn</td><td class="word-ex">The train was delayed by 20 minutes.</td></tr>
+        <tr><td><span class="word-en">give someone a ride</span><span class="word-type type-phr">phr</span></td><td class="word-vi">cho ai đó đi nhờ xe</td><td class="word-ex">Can you give me a ride to school?</td></tr>
+        <tr><td><span class="word-en">go by taxi</span><span class="word-type type-phr">phr</span></td><td class="word-vi">đi bằng taxi</td><td class="word-ex">Let's go by taxi – it's faster.</td></tr>
+        <tr><td><span class="word-en">It takes me an hour…</span><span class="word-type type-phr">phr</span></td><td class="word-vi">Mất tôi một tiếng…</td><td class="word-ex">It takes me an hour to get to work.</td></tr>
+        <tr><td><span class="word-en">on time</span><span class="word-type type-adv">adv</span></td><td class="word-vi">đúng giờ</td><td class="word-ex">Please be on time for the meeting.</td></tr>
+        <tr><td><span class="word-en">parking lot</span><span class="word-type type-n">n</span></td><td class="word-vi">bãi đậu xe</td><td class="word-ex">There is a parking lot behind the mall.</td></tr>
+        <tr><td><span class="word-en">parking space</span><span class="word-type type-n">n</span></td><td class="word-vi">chỗ đậu xe</td><td class="word-ex">I couldn't find a parking space.</td></tr>
+        <tr><td><span class="word-en">passenger</span><span class="word-type type-n">n</span></td><td class="word-vi">hành khách</td><td class="word-ex">All passengers must wear seatbelts.</td></tr>
+        <tr><td><span class="word-en">platform</span><span class="word-type type-n">n</span></td><td class="word-vi">sân ga / ke ga</td><td class="word-ex">The train leaves from platform 3.</td></tr>
+        <tr><td><span class="word-en">public transportation</span><span class="word-type type-n">n</span></td><td class="word-vi">phương tiện giao thông công cộng</td><td class="word-ex">Public transportation is good for the environment.</td></tr>
+        <tr><td><span class="word-en">ride a bike / a motorcycle</span><span class="word-type type-phr">phr</span></td><td class="word-vi">đi xe đạp / xe máy</td><td class="word-ex">She rides a bike to school every day.</td></tr>
+        <tr><td><span class="word-en">rush hour</span><span class="word-type type-n">n</span></td><td class="word-vi">giờ cao điểm</td><td class="word-ex">Traffic is terrible during rush hour.</td></tr>
+        <tr><td><span class="word-en">start out early / earlier</span><span class="word-type type-phr">phr</span></td><td class="word-vi">xuất phát sớm / sớm hơn</td><td class="word-ex">You should start out earlier to avoid traffic.</td></tr>
+        <tr><td><span class="word-en">take a bus / the subway</span><span class="word-type type-phr">phr</span></td><td class="word-vi">đi xe buýt / tàu điện ngầm</td><td class="word-ex">I take the subway to work every morning.</td></tr>
+        <tr><td><span class="word-en">traffic jam</span><span class="word-type type-n">n</span></td><td class="word-vi">tắc đường / kẹt xe</td><td class="word-ex">We were stuck in a traffic jam for an hour.</td></tr>
+        <tr><td><span class="word-en">walk</span><span class="word-type type-v">v</span></td><td class="word-vi">đi bộ</td><td class="word-ex">I usually walk to the market.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========================= UNIT 8 ========================= -->
+<section class="unit-section u8" data-unit="8">
+  <div class="unit-header">
+    <span class="unit-badge">UNIT 8</span>
+    <h2 class="unit-title">🍽️ Food for Thought</h2>
+  </div>
+
+  <div class="topic-card u8">
+    <div class="topic-header">🥦 Food & Drink – Đồ ăn và thức uống</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">apple pie</span><span class="word-type type-n">n</span></td><td class="word-vi">bánh táo</td><td class="word-ex">She made a delicious apple pie.</td></tr>
+        <tr><td><span class="word-en">beef</span><span class="word-type type-n">n</span></td><td class="word-vi">thịt bò</td><td class="word-ex">I'd like a beef burger, please.</td></tr>
+        <tr><td><span class="word-en">cabbage</span><span class="word-type type-n">n</span></td><td class="word-vi">bắp cải</td><td class="word-ex">Add some cabbage to the soup.</td></tr>
+        <tr><td><span class="word-en">cereal</span><span class="word-type type-n">n</span></td><td class="word-vi">ngũ cốc (ăn sáng)</td><td class="word-ex">I eat cereal for breakfast every morning.</td></tr>
+        <tr><td><span class="word-en">coconut</span><span class="word-type type-n">n</span></td><td class="word-vi">quả dừa</td><td class="word-ex">Coconut milk is used in many Asian dishes.</td></tr>
+        <tr><td><span class="word-en">cucumber</span><span class="word-type type-n">n</span></td><td class="word-vi">dưa chuột / dưa leo</td><td class="word-ex">She put cucumber slices in the salad.</td></tr>
+        <tr><td><span class="word-en">eggplant</span><span class="word-type type-n">n</span></td><td class="word-vi">cà tím</td><td class="word-ex">Eggplant is great in a stir-fry.</td></tr>
+        <tr><td><span class="word-en">flour</span><span class="word-type type-n">n</span></td><td class="word-vi">bột mì</td><td class="word-ex">You need flour to make bread.</td></tr>
+        <tr><td><span class="word-en">fruit juice</span><span class="word-type type-n">n</span></td><td class="word-vi">nước ép trái cây</td><td class="word-ex">I drink fruit juice every morning.</td></tr>
+        <tr><td><span class="word-en">lamb</span><span class="word-type type-n">n</span></td><td class="word-vi">thịt cừu</td><td class="word-ex">Roast lamb is popular in Australia.</td></tr>
+        <tr><td><span class="word-en">lettuce</span><span class="word-type type-n">n</span></td><td class="word-vi">rau diếp / xà lách</td><td class="word-ex">Add some lettuce to the sandwich.</td></tr>
+        <tr><td><span class="word-en">peach</span><span class="word-type type-n">n</span></td><td class="word-vi">quả đào</td><td class="word-ex">This peach is very sweet and juicy.</td></tr>
+        <tr><td><span class="word-en">peppers</span><span class="word-type type-n">n</span></td><td class="word-vi">ớt chuông / ớt</td><td class="word-ex">Red peppers are sweeter than green ones.</td></tr>
+        <tr><td><span class="word-en">pineapple</span><span class="word-type type-n">n</span></td><td class="word-vi">quả dứa / thơm</td><td class="word-ex">Pineapple pizza is a controversial choice.</td></tr>
+        <tr><td><span class="word-en">salmon</span><span class="word-type type-n">n</span></td><td class="word-vi">cá hồi</td><td class="word-ex">Grilled salmon is a healthy meal.</td></tr>
+        <tr><td><span class="word-en">shrimp</span><span class="word-type type-n">n</span></td><td class="word-vi">con tôm</td><td class="word-ex">She ordered a shrimp salad.</td></tr>
+        <tr><td><span class="word-en">strawberry</span><span class="word-type type-n">n</span></td><td class="word-vi">quả dâu tây</td><td class="word-ex">Strawberries are my favorite fruit.</td></tr>
+        <tr><td><span class="word-en">tomato sauce</span><span class="word-type type-n">n</span></td><td class="word-vi">sốt cà chua</td><td class="word-ex">Pour some tomato sauce on the pasta.</td></tr>
+        <tr><td><span class="word-en">tuna</span><span class="word-type type-n">n</span></td><td class="word-vi">cá ngừ</td><td class="word-ex">Tuna sandwiches are quick and easy.</td></tr>
+        <tr><td><span class="word-en">turkey</span><span class="word-type type-n">n</span></td><td class="word-vi">thịt gà tây</td><td class="word-ex">They had turkey for Thanksgiving.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="topic-card u8">
+    <div class="topic-header">😋 Adjectives for Food – Tính từ mô tả đồ ăn</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">bitter</span><span class="word-type type-adj">adj</span></td><td class="word-vi">đắng</td><td class="word-ex">This coffee is too bitter for me.</td></tr>
+        <tr><td><span class="word-en">burned</span><span class="word-type type-adj">adj</span></td><td class="word-vi">bị cháy / bị khét</td><td class="word-ex">The toast is burned – I'll make more.</td></tr>
+        <tr><td><span class="word-en">creamy</span><span class="word-type type-adj">adj</span></td><td class="word-vi">béo ngậy / mịn như kem</td><td class="word-ex">This soup is so creamy and delicious.</td></tr>
+        <tr><td><span class="word-en">crunchy</span><span class="word-type type-adj">adj</span></td><td class="word-vi">giòn</td><td class="word-ex">I love crunchy vegetables in my salad.</td></tr>
+        <tr><td><span class="word-en">delicious</span><span class="word-type type-adj">adj</span></td><td class="word-vi">ngon tuyệt vời</td><td class="word-ex">This pizza is absolutely delicious!</td></tr>
+        <tr><td><span class="word-en">disgusting</span><span class="word-type type-adj">adj</span></td><td class="word-vi">ghê tởm / kinh khủng (về mùi/vị)</td><td class="word-ex">That smell is disgusting – what is it?</td></tr>
+        <tr><td><span class="word-en">fresh</span><span class="word-type type-adj">adj</span></td><td class="word-vi">tươi / mới</td><td class="word-ex">Always use fresh ingredients when cooking.</td></tr>
+        <tr><td><span class="word-en">healthy</span><span class="word-type type-adj">adj</span></td><td class="word-vi">lành mạnh / tốt cho sức khỏe</td><td class="word-ex">Eating vegetables is healthy.</td></tr>
+        <tr><td><span class="word-en">raw</span><span class="word-type type-adj">adj</span></td><td class="word-vi">sống / chưa nấu chín</td><td class="word-ex">Don't eat raw chicken – it's dangerous.</td></tr>
+        <tr><td><span class="word-en">salty</span><span class="word-type type-adj">adj</span></td><td class="word-vi">mặn</td><td class="word-ex">This soup is too salty.</td></tr>
+        <tr><td><span class="word-en">sour</span><span class="word-type type-adj">adj</span></td><td class="word-vi">chua</td><td class="word-ex">Lemons are very sour.</td></tr>
+        <tr><td><span class="word-en">spicy</span><span class="word-type type-adj">adj</span></td><td class="word-vi">cay</td><td class="word-ex">Vietnamese food can be quite spicy.</td></tr>
+        <tr><td><span class="word-en">sweet</span><span class="word-type type-adj">adj</span></td><td class="word-vi">ngọt</td><td class="word-ex">This cake is very sweet.</td></tr>
+        <tr><td><span class="word-en">tasty</span><span class="word-type type-adj">adj</span></td><td class="word-vi">ngon / hợp khẩu vị</td><td class="word-ex">The food at that restaurant is really tasty.</td></tr>
+        <tr><td><span class="word-en">unhealthy</span><span class="word-type type-adj">adj</span></td><td class="word-vi">không tốt cho sức khỏe</td><td class="word-ex">Fast food is often unhealthy.</td></tr>
+        <tr><td><span class="word-en">vegetarian</span><span class="word-type type-adj">adj</span></td><td class="word-vi">ăn chay / không có thịt</td><td class="word-ex">Do you have any vegetarian options?</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========================= UNIT 9 ========================= -->
+<section class="unit-section u9" data-unit="9">
+  <div class="unit-header">
+    <span class="unit-badge">UNIT 9</span>
+    <h2 class="unit-title">💰 Money & Shopping</h2>
+  </div>
+
+  <div class="topic-card u9">
+    <div class="topic-header">💵 Money Verbs – Động từ về tiền bạc</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">be worth</span><span class="word-type type-v">v</span></td><td class="word-vi">có giá trị bằng</td><td class="word-ex">This painting is worth a million dollars.</td></tr>
+        <tr><td><span class="word-en">borrow</span><span class="word-type type-v">v</span></td><td class="word-vi">vay / mượn</td><td class="word-ex">Can I borrow some money?</td></tr>
+        <tr><td><span class="word-en">can afford</span><span class="word-type type-v">v</span></td><td class="word-vi">có đủ tiền để mua / có khả năng chi trả</td><td class="word-ex">I can't afford a new car right now.</td></tr>
+        <tr><td><span class="word-en">charge</span><span class="word-type type-v">v</span></td><td class="word-vi">tính giá / thu tiền</td><td class="word-ex">How much do you charge for a haircut?</td></tr>
+        <tr><td><span class="word-en">cost</span><span class="word-type type-v">v</span></td><td class="word-vi">có giá / tốn (tiền)</td><td class="word-ex">How much does it cost?</td></tr>
+        <tr><td><span class="word-en">earn</span><span class="word-type type-v">v</span></td><td class="word-vi">kiếm được (tiền)</td><td class="word-ex">She earns a good salary.</td></tr>
+        <tr><td><span class="word-en">get paid</span><span class="word-type type-v">v</span></td><td class="word-vi">được trả lương</td><td class="word-ex">I get paid every two weeks.</td></tr>
+        <tr><td><span class="word-en">lend</span><span class="word-type type-v">v</span></td><td class="word-vi">cho vay / cho mượn</td><td class="word-ex">Could you lend me $20?</td></tr>
+        <tr><td><span class="word-en">owe</span><span class="word-type type-v">v</span></td><td class="word-vi">nợ</td><td class="word-ex">I owe him $50.</td></tr>
+        <tr><td><span class="word-en">own</span><span class="word-type type-v">v</span></td><td class="word-vi">sở hữu / có</td><td class="word-ex">She owns a small shop.</td></tr>
+        <tr><td><span class="word-en">pay back</span><span class="word-type type-v">v</span></td><td class="word-vi">trả lại (tiền đã vay)</td><td class="word-ex">I'll pay you back next week.</td></tr>
+        <tr><td><span class="word-en">save</span><span class="word-type type-v">v</span></td><td class="word-vi">tiết kiệm (tiền)</td><td class="word-ex">I'm saving money to buy a laptop.</td></tr>
+        <tr><td><span class="word-en">spend</span><span class="word-type type-v">v</span></td><td class="word-vi">tiêu (tiền)</td><td class="word-ex">Don't spend all your money on clothes.</td></tr>
+        <tr><td><span class="word-en">waste</span><span class="word-type type-v">v</span></td><td class="word-vi">lãng phí</td><td class="word-ex">Don't waste money on things you don't need.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="topic-card u9">
+    <div class="topic-header">🛍️ Shopping – Mua sắm</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">bargain</span><span class="word-type type-n">n</span></td><td class="word-vi">món hời / đồ giá rẻ</td><td class="word-ex">This jacket was a real bargain – only $10!</td></tr>
+        <tr><td><span class="word-en">cash</span><span class="word-type type-n">n</span></td><td class="word-vi">tiền mặt</td><td class="word-ex">Do you have any cash on you?</td></tr>
+        <tr><td><span class="word-en">cash register</span><span class="word-type type-n">n</span></td><td class="word-vi">máy tính tiền</td><td class="word-ex">Please pay at the cash register.</td></tr>
+        <tr><td><span class="word-en">deliver</span><span class="word-type type-v">v</span></td><td class="word-vi">giao hàng</td><td class="word-ex">They can deliver the package tomorrow.</td></tr>
+        <tr><td><span class="word-en">department store</span><span class="word-type type-n">n</span></td><td class="word-vi">cửa hàng bách hóa / siêu thị lớn</td><td class="word-ex">You can find everything at a department store.</td></tr>
+        <tr><td><span class="word-en">discount</span><span class="word-type type-n">n</span></td><td class="word-vi">chiết khấu / giảm giá</td><td class="word-ex">I got a 20% discount on this shirt.</td></tr>
+        <tr><td><span class="word-en">dressing room</span><span class="word-type type-n">n</span></td><td class="word-vi">phòng thử đồ</td><td class="word-ex">Can I use the dressing room?</td></tr>
+        <tr><td><span class="word-en">exchange</span><span class="word-type type-v">v</span></td><td class="word-vi">đổi (hàng)</td><td class="word-ex">I'd like to exchange this for a larger size.</td></tr>
+        <tr><td><span class="word-en">fit</span><span class="word-type type-v">v</span></td><td class="word-vi">vừa (cỡ quần áo)</td><td class="word-ex">This shirt doesn't fit me – it's too small.</td></tr>
+        <tr><td><span class="word-en">line</span><span class="word-type type-n">n</span></td><td class="word-vi">hàng đợi / dòng người</td><td class="word-ex">There's a long line at the checkout.</td></tr>
+        <tr><td><span class="word-en">order</span><span class="word-type type-v">v</span></td><td class="word-vi">đặt hàng / gọi món</td><td class="word-ex">I ordered some books online.</td></tr>
+        <tr><td><span class="word-en">pay by credit card</span><span class="word-type type-phr">phr</span></td><td class="word-vi">thanh toán bằng thẻ tín dụng</td><td class="word-ex">Can I pay by credit card?</td></tr>
+        <tr><td><span class="word-en">pay with cash</span><span class="word-type type-phr">phr</span></td><td class="word-vi">thanh toán bằng tiền mặt</td><td class="word-ex">I prefer to pay with cash.</td></tr>
+        <tr><td><span class="word-en">receipt</span><span class="word-type type-n">n</span></td><td class="word-vi">hóa đơn / biên lai</td><td class="word-ex">Keep your receipt in case you want a refund.</td></tr>
+        <tr><td><span class="word-en">refund</span><span class="word-type type-n">n</span></td><td class="word-vi">tiền hoàn lại</td><td class="word-ex">I'd like a refund for this broken item.</td></tr>
+        <tr><td><span class="word-en">return</span><span class="word-type type-v">v</span></td><td class="word-vi">trả lại (hàng hóa)</td><td class="word-ex">You can return the item within 30 days.</td></tr>
+        <tr><td><span class="word-en">sales</span><span class="word-type type-n">n</span></td><td class="word-vi">đợt giảm giá / sale</td><td class="word-ex">Everything is 50% off in the sales.</td></tr>
+        <tr><td><span class="word-en">shopping center / mall</span><span class="word-type type-n">n</span></td><td class="word-vi">trung tâm thương mại</td><td class="word-ex">Let's go to the shopping mall on Saturday.</td></tr>
+        <tr><td><span class="word-en">try on</span><span class="word-type type-v">v</span></td><td class="word-vi">thử (quần áo)</td><td class="word-ex">Can I try on this dress?</td></tr>
+        <tr><td><span class="word-en">window shopping</span><span class="word-type type-n">n</span></td><td class="word-vi">đi dạo xem hàng (không mua)</td><td class="word-ex">I enjoy window shopping on weekends.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========================= UNIT 10 ========================= -->
+<section class="unit-section u10" data-unit="10">
+  <div class="unit-header">
+    <span class="unit-badge">UNIT 10</span>
+    <h2 class="unit-title">⚽ Sports & Fitness</h2>
+  </div>
+
+  <div class="topic-card u10">
+    <div class="topic-header">🏆 Sports & Competitions – Thể thao và thi đấu</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">athlete</span><span class="word-type type-n">n</span></td><td class="word-vi">vận động viên</td><td class="word-ex">She is a professional athlete.</td></tr>
+        <tr><td><span class="word-en">beat</span><span class="word-type type-v">v</span></td><td class="word-vi">đánh bại</td><td class="word-ex">Our team beat the other team 3-1.</td></tr>
+        <tr><td><span class="word-en">cheat</span><span class="word-type type-v">v</span></td><td class="word-vi">gian lận / chơi xấu</td><td class="word-ex">It's wrong to cheat in a competition.</td></tr>
+        <tr><td><span class="word-en">crowd</span><span class="word-type type-n">n</span></td><td class="word-vi">đám đông / khán giả</td><td class="word-ex">The crowd cheered loudly for the team.</td></tr>
+        <tr><td><span class="word-en">game</span><span class="word-type type-n">n</span></td><td class="word-vi">trận đấu / trò chơi</td><td class="word-ex">Did you watch the game last night?</td></tr>
+        <tr><td><span class="word-en">give up</span><span class="word-type type-v">v</span></td><td class="word-vi">bỏ cuộc</td><td class="word-ex">Don't give up – you can do it!</td></tr>
+        <tr><td><span class="word-en">lose</span><span class="word-type type-v">v</span></td><td class="word-vi">thua</td><td class="word-ex">Nobody likes to lose.</td></tr>
+        <tr><td><span class="word-en">medal</span><span class="word-type type-n">n</span></td><td class="word-vi">huy chương</td><td class="word-ex">She won a gold medal at the Olympics.</td></tr>
+        <tr><td><span class="word-en">player</span><span class="word-type type-n">n</span></td><td class="word-vi">cầu thủ / người chơi</td><td class="word-ex">He is the best player on the team.</td></tr>
+        <tr><td><span class="word-en">race</span><span class="word-type type-n">n</span></td><td class="word-vi">cuộc đua</td><td class="word-ex">She won the 100-meter race.</td></tr>
+        <tr><td><span class="word-en">referee</span><span class="word-type type-n">n</span></td><td class="word-vi">trọng tài (bóng đá, bóng rổ…)</td><td class="word-ex">The referee blew the whistle.</td></tr>
+        <tr><td><span class="word-en">score</span><span class="word-type type-v">v</span></td><td class="word-vi">ghi bàn / ghi điểm</td><td class="word-ex">Messi scored in the last minute.</td></tr>
+        <tr><td><span class="word-en">spectator</span><span class="word-type type-n">n</span></td><td class="word-vi">khán giả (xem trực tiếp)</td><td class="word-ex">Thousands of spectators filled the stadium.</td></tr>
+        <tr><td><span class="word-en">take part</span><span class="word-type type-v">v</span></td><td class="word-vi">tham gia</td><td class="word-ex">Everyone is welcome to take part.</td></tr>
+        <tr><td><span class="word-en">tie</span><span class="word-type type-v">v</span></td><td class="word-vi">hòa (trận đấu)</td><td class="word-ex">The game ended in a tie – 2-2.</td></tr>
+        <tr><td><span class="word-en">trophy</span><span class="word-type type-n">n</span></td><td class="word-vi">cúp / danh hiệu</td><td class="word-ex">They won the championship trophy.</td></tr>
+        <tr><td><span class="word-en">umpire</span><span class="word-type type-n">n</span></td><td class="word-vi">trọng tài (tennis, cricket…)</td><td class="word-ex">The umpire called the ball out.</td></tr>
+        <tr><td><span class="word-en">warm up</span><span class="word-type type-v">v</span></td><td class="word-vi">khởi động (trước khi tập)</td><td class="word-ex">Always warm up before exercising.</td></tr>
+        <tr><td><span class="word-en">win</span><span class="word-type type-v">v</span></td><td class="word-vi">thắng / chiến thắng</td><td class="word-ex">We need to win this match!</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="topic-card u10">
+    <div class="topic-header">🦴 Parts of the Body – Các bộ phận cơ thể</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">ankle</span><span class="word-type type-n">n</span></td><td class="word-vi">mắt cá chân</td><td class="word-ex">She twisted her ankle playing soccer.</td></tr>
+        <tr><td><span class="word-en">arm</span><span class="word-type type-n">n</span></td><td class="word-vi">cánh tay</td><td class="word-ex">He broke his arm in the accident.</td></tr>
+        <tr><td><span class="word-en">back</span><span class="word-type type-n">n</span></td><td class="word-vi">lưng</td><td class="word-ex">My back hurts from sitting too long.</td></tr>
+        <tr><td><span class="word-en">bone</span><span class="word-type type-n">n</span></td><td class="word-vi">xương</td><td class="word-ex">Milk is good for your bones.</td></tr>
+        <tr><td><span class="word-en">brain</span><span class="word-type type-n">n</span></td><td class="word-vi">não</td><td class="word-ex">Exercise is good for your brain.</td></tr>
+        <tr><td><span class="word-en">cheek</span><span class="word-type type-n">n</span></td><td class="word-vi">má</td><td class="word-ex">She blushed and her cheeks turned red.</td></tr>
+        <tr><td><span class="word-en">chest</span><span class="word-type type-n">n</span></td><td class="word-vi">ngực</td><td class="word-ex">He has a pain in his chest.</td></tr>
+        <tr><td><span class="word-en">chin</span><span class="word-type type-n">n</span></td><td class="word-vi">cằm</td><td class="word-ex">He has a small beard on his chin.</td></tr>
+        <tr><td><span class="word-en">elbow</span><span class="word-type type-n">n</span></td><td class="word-vi">khuỷu tay</td><td class="word-ex">Don't put your elbows on the table.</td></tr>
+        <tr><td><span class="word-en">finger</span><span class="word-type type-n">n</span></td><td class="word-vi">ngón tay</td><td class="word-ex">She wore a ring on her finger.</td></tr>
+        <tr><td><span class="word-en">foot</span><span class="word-type type-n">n</span></td><td class="word-vi">bàn chân</td><td class="word-ex">My feet hurt after the long walk.</td></tr>
+        <tr><td><span class="word-en">forehead</span><span class="word-type type-n">n</span></td><td class="word-vi">trán</td><td class="word-ex">She wiped the sweat from her forehead.</td></tr>
+        <tr><td><span class="word-en">hand</span><span class="word-type type-n">n</span></td><td class="word-vi">bàn tay</td><td class="word-ex">Wash your hands before eating.</td></tr>
+        <tr><td><span class="word-en">heart</span><span class="word-type type-n">n</span></td><td class="word-vi">tim</td><td class="word-ex">Running is great for your heart.</td></tr>
+        <tr><td><span class="word-en">knee</span><span class="word-type type-n">n</span></td><td class="word-vi">đầu gối</td><td class="word-ex">He hurt his knee playing football.</td></tr>
+        <tr><td><span class="word-en">lips</span><span class="word-type type-n">n</span></td><td class="word-vi">môi</td><td class="word-ex">Her lips are very dry in winter.</td></tr>
+        <tr><td><span class="word-en">muscle</span><span class="word-type type-n">n</span></td><td class="word-vi">cơ bắp</td><td class="word-ex">He has strong muscles from working out.</td></tr>
+        <tr><td><span class="word-en">neck</span><span class="word-type type-n">n</span></td><td class="word-vi">cổ</td><td class="word-ex">My neck is stiff from sleeping badly.</td></tr>
+        <tr><td><span class="word-en">shoulder</span><span class="word-type type-n">n</span></td><td class="word-vi">vai</td><td class="word-ex">She carried the bag over her shoulder.</td></tr>
+        <tr><td><span class="word-en">skin</span><span class="word-type type-n">n</span></td><td class="word-vi">da</td><td class="word-ex">Drink water to keep your skin healthy.</td></tr>
+        <tr><td><span class="word-en">stomach</span><span class="word-type type-n">n</span></td><td class="word-vi">dạ dày / bụng</td><td class="word-ex">I have a stomachache.</td></tr>
+        <tr><td><span class="word-en">thumb</span><span class="word-type type-n">n</span></td><td class="word-vi">ngón tay cái</td><td class="word-ex">Give a thumbs-up if you agree.</td></tr>
+        <tr><td><span class="word-en">toes</span><span class="word-type type-n">n</span></td><td class="word-vi">ngón chân</td><td class="word-ex">She painted her toenails red.</td></tr>
+        <tr><td><span class="word-en">wrist</span><span class="word-type type-n">n</span></td><td class="word-vi">cổ tay</td><td class="word-ex">She wears a watch on her wrist.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========================= UNIT 11 ========================= -->
+<section class="unit-section u11" data-unit="11">
+  <div class="unit-header">
+    <span class="unit-badge">UNIT 11</span>
+    <h2 class="unit-title">🏠 At Home</h2>
+  </div>
+
+  <div class="topic-card u11">
+    <div class="topic-header">🛋️ Household Items – Đồ dùng trong nhà</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">air-conditioning</span><span class="word-type type-n">n</span></td><td class="word-vi">điều hòa không khí</td><td class="word-ex">Turn on the air-conditioning – it's so hot!</td></tr>
+        <tr><td><span class="word-en">blanket</span><span class="word-type type-n">n</span></td><td class="word-vi">chăn / mền</td><td class="word-ex">It's cold – use an extra blanket.</td></tr>
+        <tr><td><span class="word-en">carpet</span><span class="word-type type-n">n</span></td><td class="word-vi">thảm trải sàn</td><td class="word-ex">We have a thick carpet in the living room.</td></tr>
+        <tr><td><span class="word-en">central heating</span><span class="word-type type-n">n</span></td><td class="word-vi">hệ thống sưởi trung tâm</td><td class="word-ex">Central heating keeps the house warm in winter.</td></tr>
+        <tr><td><span class="word-en">chest of drawers</span><span class="word-type type-n">n</span></td><td class="word-vi">tủ ngăn kéo</td><td class="word-ex">My socks are in the chest of drawers.</td></tr>
+        <tr><td><span class="word-en">closet</span><span class="word-type type-n">n</span></td><td class="word-vi">tủ quần áo âm tường</td><td class="word-ex">Hang your coat in the closet.</td></tr>
+        <tr><td><span class="word-en">comforter</span><span class="word-type type-n">n</span></td><td class="word-vi">chăn bông dày / chăn lông vũ</td><td class="word-ex">I bought a new comforter for winter.</td></tr>
+        <tr><td><span class="word-en">cushion</span><span class="word-type type-n">n</span></td><td class="word-vi">gối tựa / gối sofa</td><td class="word-ex">The sofa has colorful cushions.</td></tr>
+        <tr><td><span class="word-en">dishwasher</span><span class="word-type type-n">n</span></td><td class="word-vi">máy rửa bát</td><td class="word-ex">Load the dishwasher after dinner.</td></tr>
+        <tr><td><span class="word-en">faucet</span><span class="word-type type-n">n</span></td><td class="word-vi">vòi nước</td><td class="word-ex">The faucet is dripping – call a plumber.</td></tr>
+        <tr><td><span class="word-en">iron</span><span class="word-type type-n">n</span></td><td class="word-vi">bàn ủi (là)</td><td class="word-ex">I need to iron my shirt before the meeting.</td></tr>
+        <tr><td><span class="word-en">oven</span><span class="word-type type-n">n</span></td><td class="word-vi">lò nướng</td><td class="word-ex">Preheat the oven to 200 degrees.</td></tr>
+        <tr><td><span class="word-en">pillow</span><span class="word-type type-n">n</span></td><td class="word-vi">gối (nằm)</td><td class="word-ex">I like soft pillows when I sleep.</td></tr>
+        <tr><td><span class="word-en">refrigerator</span><span class="word-type type-n">n</span></td><td class="word-vi">tủ lạnh</td><td class="word-ex">Put the leftovers in the refrigerator.</td></tr>
+        <tr><td><span class="word-en">rug</span><span class="word-type type-n">n</span></td><td class="word-vi">tấm thảm nhỏ</td><td class="word-ex">There's a small rug by the bed.</td></tr>
+        <tr><td><span class="word-en">sheets</span><span class="word-type type-n">n</span></td><td class="word-vi">ga trải giường</td><td class="word-ex">Change the sheets every week.</td></tr>
+        <tr><td><span class="word-en">sink</span><span class="word-type type-n">n</span></td><td class="word-vi">bồn rửa (bát / tay)</td><td class="word-ex">Wash your hands in the sink.</td></tr>
+        <tr><td><span class="word-en">stove</span><span class="word-type type-n">n</span></td><td class="word-vi">bếp lò / bếp nấu</td><td class="word-ex">Don't leave the stove on when you leave.</td></tr>
+        <tr><td><span class="word-en">trash can</span><span class="word-type type-n">n</span></td><td class="word-vi">thùng rác</td><td class="word-ex">The trash can is in the kitchen.</td></tr>
+        <tr><td><span class="word-en">washing machine</span><span class="word-type type-n">n</span></td><td class="word-vi">máy giặt</td><td class="word-ex">Put your clothes in the washing machine.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="topic-card u11">
+    <div class="topic-header">🧹 Housework – Việc nhà</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">clear the table</span><span class="word-type type-phr">phr</span></td><td class="word-vi">dọn bàn ăn</td><td class="word-ex">Can you clear the table, please?</td></tr>
+        <tr><td><span class="word-en">do the ironing</span><span class="word-type type-phr">phr</span></td><td class="word-vi">là / ủi quần áo</td><td class="word-ex">I do the ironing on Sunday mornings.</td></tr>
+        <tr><td><span class="word-en">do the laundry</span><span class="word-type type-phr">phr</span></td><td class="word-vi">giặt quần áo</td><td class="word-ex">I do the laundry twice a week.</td></tr>
+        <tr><td><span class="word-en">dust the furniture</span><span class="word-type type-phr">phr</span></td><td class="word-vi">phủi bụi đồ đạc</td><td class="word-ex">Don't forget to dust the furniture.</td></tr>
+        <tr><td><span class="word-en">hang out the clothes</span><span class="word-type type-phr">phr</span></td><td class="word-vi">phơi quần áo</td><td class="word-ex">Hang out the clothes while it's sunny.</td></tr>
+        <tr><td><span class="word-en">load the dishwasher</span><span class="word-type type-phr">phr</span></td><td class="word-vi">cho bát đĩa vào máy rửa</td><td class="word-ex">Could you load the dishwasher?</td></tr>
+        <tr><td><span class="word-en">make the bed</span><span class="word-type type-phr">phr</span></td><td class="word-vi">dọn giường</td><td class="word-ex">Make your bed before going to school.</td></tr>
+        <tr><td><span class="word-en">mop the floor</span><span class="word-type type-phr">phr</span></td><td class="word-vi">lau sàn nhà</td><td class="word-ex">She mops the floor every morning.</td></tr>
+        <tr><td><span class="word-en">put away the toys</span><span class="word-type type-phr">phr</span></td><td class="word-vi">cất đồ chơi đi</td><td class="word-ex">Put away your toys after playing.</td></tr>
+        <tr><td><span class="word-en">set the table</span><span class="word-type type-phr">phr</span></td><td class="word-vi">bày bàn ăn</td><td class="word-ex">Can you set the table for dinner?</td></tr>
+        <tr><td><span class="word-en">sweep the floor</span><span class="word-type type-phr">phr</span></td><td class="word-vi">quét sàn nhà</td><td class="word-ex">Sweep the floor before mopping it.</td></tr>
+        <tr><td><span class="word-en">take out the trash</span><span class="word-type type-phr">phr</span></td><td class="word-vi">đổ rác</td><td class="word-ex">Take out the trash before you go.</td></tr>
+        <tr><td><span class="word-en">vacuum the carpet</span><span class="word-type type-phr">phr</span></td><td class="word-vi">hút bụi thảm</td><td class="word-ex">I vacuum the carpet once a week.</td></tr>
+        <tr><td><span class="word-en">wash the dishes</span><span class="word-type type-phr">phr</span></td><td class="word-vi">rửa bát đĩa</td><td class="word-ex">It's your turn to wash the dishes.</td></tr>
+        <tr><td><span class="word-en">water the plants</span><span class="word-type type-phr">phr</span></td><td class="word-vi">tưới cây</td><td class="word-ex">Don't forget to water the plants.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="topic-card u11">
+    <div class="topic-header">👔 Materials & Clothes – Chất liệu và quần áo</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">casual</span><span class="word-type type-adj">adj</span></td><td class="word-vi">thoải mái / không trang trọng</td><td class="word-ex">Wear something casual to the picnic.</td></tr>
+        <tr><td><span class="word-en">cotton</span><span class="word-type type-n">n</span></td><td class="word-vi">vải cotton / bông</td><td class="word-ex">I prefer cotton shirts in summer.</td></tr>
+        <tr><td><span class="word-en">denim</span><span class="word-type type-n">n</span></td><td class="word-vi">vải denim / jean</td><td class="word-ex">She's wearing a denim jacket.</td></tr>
+        <tr><td><span class="word-en">formal</span><span class="word-type type-adj">adj</span></td><td class="word-vi">trang trọng / lịch sự</td><td class="word-ex">Wear formal clothes to the interview.</td></tr>
+        <tr><td><span class="word-en">fur</span><span class="word-type type-n">n</span></td><td class="word-vi">lông thú</td><td class="word-ex">This coat is made of faux fur.</td></tr>
+        <tr><td><span class="word-en">glass</span><span class="word-type type-n">n</span></td><td class="word-vi">thủy tinh</td><td class="word-ex">The table has a glass top.</td></tr>
+        <tr><td><span class="word-en">leather</span><span class="word-type type-n">n</span></td><td class="word-vi">da (thuộc)</td><td class="word-ex">His leather shoes are very expensive.</td></tr>
+        <tr><td><span class="word-en">loose</span><span class="word-type type-adj">adj</span></td><td class="word-vi">rộng / không bó</td><td class="word-ex">Wear loose clothes when you exercise.</td></tr>
+        <tr><td><span class="word-en">metal</span><span class="word-type type-n">n</span></td><td class="word-vi">kim loại</td><td class="word-ex">The frame is made of metal.</td></tr>
+        <tr><td><span class="word-en">old-fashioned</span><span class="word-type type-adj">adj</span></td><td class="word-vi">lỗi thời / cổ điển</td><td class="word-ex">That style looks a bit old-fashioned now.</td></tr>
+        <tr><td><span class="word-en">plain</span><span class="word-type type-adj">adj</span></td><td class="word-vi">trơn / không hoa văn</td><td class="word-ex">She wore a plain white shirt.</td></tr>
+        <tr><td><span class="word-en">plastic</span><span class="word-type type-n">n</span></td><td class="word-vi">nhựa</td><td class="word-ex">Reduce the use of plastic bags.</td></tr>
+        <tr><td><span class="word-en">silk</span><span class="word-type type-n">n</span></td><td class="word-vi">lụa</td><td class="word-ex">This silk dress feels amazing.</td></tr>
+        <tr><td><span class="word-en">striped</span><span class="word-type type-adj">adj</span></td><td class="word-vi">có sọc</td><td class="word-ex">He wore a striped tie to work.</td></tr>
+        <tr><td><span class="word-en">stylish</span><span class="word-type type-adj">adj</span></td><td class="word-vi">thời trang / thanh lịch</td><td class="word-ex">She always looks so stylish.</td></tr>
+        <tr><td><span class="word-en">tight</span><span class="word-type type-adj">adj</span></td><td class="word-vi">bó / chật</td><td class="word-ex">These jeans are too tight for me.</td></tr>
+        <tr><td><span class="word-en">wood</span><span class="word-type type-n">n</span></td><td class="word-vi">gỗ</td><td class="word-ex">The floors are made of wood.</td></tr>
+        <tr><td><span class="word-en">wool</span><span class="word-type type-n">n</span></td><td class="word-vi">len / lông cừu</td><td class="word-ex">This sweater is made of wool.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========================= UNIT 12 ========================= -->
+<section class="unit-section u12" data-unit="12">
+  <div class="unit-header">
+    <span class="unit-badge">UNIT 12</span>
+    <h2 class="unit-title">❤️ People & Relationships</h2>
+  </div>
+
+  <div class="topic-card u12">
+    <div class="topic-header">👨‍👩‍👧 Relationships – Các mối quan hệ</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">boss</span><span class="word-type type-n">n</span></td><td class="word-vi">sếp / người quản lý</td><td class="word-ex">My boss is very strict but fair.</td></tr>
+        <tr><td><span class="word-en">bride</span><span class="word-type type-n">n</span></td><td class="word-vi">cô dâu</td><td class="word-ex">The bride looked beautiful in white.</td></tr>
+        <tr><td><span class="word-en">brother-in-law</span><span class="word-type type-n">n</span></td><td class="word-vi">anh/em rể</td><td class="word-ex">My brother-in-law is very funny.</td></tr>
+        <tr><td><span class="word-en">business partner</span><span class="word-type type-n">n</span></td><td class="word-vi">đối tác kinh doanh</td><td class="word-ex">She and her business partner opened a café.</td></tr>
+        <tr><td><span class="word-en">classmate</span><span class="word-type type-n">n</span></td><td class="word-vi">bạn cùng lớp</td><td class="word-ex">We've been classmates for three years.</td></tr>
+        <tr><td><span class="word-en">colleague</span><span class="word-type type-n">n</span></td><td class="word-vi">đồng nghiệp</td><td class="word-ex">My colleagues are very helpful.</td></tr>
+        <tr><td><span class="word-en">cousin</span><span class="word-type type-n">n</span></td><td class="word-vi">anh/chị/em họ</td><td class="word-ex">My cousin lives in Hanoi.</td></tr>
+        <tr><td><span class="word-en">employee</span><span class="word-type type-n">n</span></td><td class="word-vi">nhân viên</td><td class="word-ex">She is a reliable employee.</td></tr>
+        <tr><td><span class="word-en">employer</span><span class="word-type type-n">n</span></td><td class="word-vi">chủ lao động / người thuê mướn</td><td class="word-ex">My employer pays me well.</td></tr>
+        <tr><td><span class="word-en">enemy</span><span class="word-type type-n">n</span></td><td class="word-vi">kẻ thù</td><td class="word-ex">Try not to make enemies at work.</td></tr>
+        <tr><td><span class="word-en">ex-husband</span><span class="word-type type-n">n</span></td><td class="word-vi">chồng cũ</td><td class="word-ex">She gets along well with her ex-husband.</td></tr>
+        <tr><td><span class="word-en">girlfriend</span><span class="word-type type-n">n</span></td><td class="word-vi">bạn gái</td><td class="word-ex">He introduced his girlfriend to his family.</td></tr>
+        <tr><td><span class="word-en">groom</span><span class="word-type type-n">n</span></td><td class="word-vi">chú rể</td><td class="word-ex">The groom was nervous before the ceremony.</td></tr>
+        <tr><td><span class="word-en">in-laws</span><span class="word-type type-n">n</span></td><td class="word-vi">họ nhà chồng / vợ</td><td class="word-ex">We visit my in-laws every Sunday.</td></tr>
+        <tr><td><span class="word-en">neighbor</span><span class="word-type type-n">n</span></td><td class="word-vi">hàng xóm</td><td class="word-ex">My neighbor is very kind.</td></tr>
+        <tr><td><span class="word-en">only child</span><span class="word-type type-n">n</span></td><td class="word-vi">con một</td><td class="word-ex">As an only child, she got a lot of attention.</td></tr>
+        <tr><td><span class="word-en">relative</span><span class="word-type type-n">n</span></td><td class="word-vi">họ hàng / người thân</td><td class="word-ex">We have many relatives in the south.</td></tr>
+        <tr><td><span class="word-en">roommate</span><span class="word-type type-n">n</span></td><td class="word-vi">bạn cùng phòng</td><td class="word-ex">My roommate is very tidy.</td></tr>
+        <tr><td><span class="word-en">single parent</span><span class="word-type type-n">n</span></td><td class="word-vi">bố/mẹ đơn thân</td><td class="word-ex">Being a single parent is challenging.</td></tr>
+        <tr><td><span class="word-en">stepsister</span><span class="word-type type-n">n</span></td><td class="word-vi">chị/em gái cùng cha khác mẹ (hoặc ngược lại)</td><td class="word-ex">I get on well with my stepsister.</td></tr>
+        <tr><td><span class="word-en">stranger</span><span class="word-type type-n">n</span></td><td class="word-vi">người lạ</td><td class="word-ex">Don't talk to strangers.</td></tr>
+        <tr><td><span class="word-en">twin</span><span class="word-type type-n">n</span></td><td class="word-vi">sinh đôi</td><td class="word-ex">She and her twin sister look identical.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="topic-card u12">
+    <div class="topic-header">💑 Relationship Verbs – Động từ về quan hệ</div>
+    <table>
+      <thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="word-en">ask someone out</span><span class="word-type type-v">v</span></td><td class="word-vi">rủ ai đó đi chơi (hẹn hò)</td><td class="word-ex">He finally asked her out last week.</td></tr>
+        <tr><td><span class="word-en">become friends</span><span class="word-type type-phr">phr</span></td><td class="word-vi">trở thành bạn bè</td><td class="word-ex">We became friends in high school.</td></tr>
+        <tr><td><span class="word-en">break up</span><span class="word-type type-v">v</span></td><td class="word-vi">chia tay (người yêu)</td><td class="word-ex">They broke up after two years together.</td></tr>
+        <tr><td><span class="word-en">fall in love</span><span class="word-type type-phr">phr</span></td><td class="word-vi">yêu / phải lòng</td><td class="word-ex">They fell in love at first sight.</td></tr>
+        <tr><td><span class="word-en">get along well / badly</span><span class="word-type type-v">v</span></td><td class="word-vi">hòa hợp tốt / không hợp</td><td class="word-ex">I get along well with my sister.</td></tr>
+        <tr><td><span class="word-en">get back together</span><span class="word-type type-v">v</span></td><td class="word-vi">tái hợp</td><td class="word-ex">They broke up but got back together.</td></tr>
+        <tr><td><span class="word-en">get married</span><span class="word-type type-phr">phr</span></td><td class="word-vi">kết hôn</td><td class="word-ex">They got married in the spring.</td></tr>
+        <tr><td><span class="word-en">get to know</span><span class="word-type type-phr">phr</span></td><td class="word-vi">tìm hiểu / làm quen</td><td class="word-ex">It takes time to get to know someone.</td></tr>
+        <tr><td><span class="word-en">go on a date</span><span class="word-type type-phr">phr</span></td><td class="word-vi">đi hẹn hò</td><td class="word-ex">They went on a date at a fancy restaurant.</td></tr>
+        <tr><td><span class="word-en">go out together</span><span class="word-type type-v">v</span></td><td class="word-vi">đang hẹn hò / đi chơi cùng nhau</td><td class="word-ex">Are you two going out together?</td></tr>
+        <tr><td><span class="word-en">have something in common</span><span class="word-type type-phr">phr</span></td><td class="word-vi">có điểm chung</td><td class="word-ex">We have a lot in common – we love music.</td></tr>
+        <tr><td><span class="word-en">introduce</span><span class="word-type type-v">v</span></td><td class="word-vi">giới thiệu</td><td class="word-ex">Let me introduce you to my friend.</td></tr>
+        <tr><td><span class="word-en">stay in touch</span><span class="word-type type-phr">phr</span></td><td class="word-vi">giữ liên lạc</td><td class="word-ex">Let's stay in touch after graduation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<script>
+  const quizBtn = document.getElementById('quizToggle');
+  const wordCountEl = document.getElementById('wordCount');
+  const searchInput = document.getElementById('searchInput');
+  const noResults = document.getElementById('noResults');
+  let quizMode = false;
+
+  function countVisible() {
+    const rows = document.querySelectorAll('.unit-section:not(.hidden) tbody tr');
+    let visible = 0;
+    rows.forEach(r => { if (r.style.display !== 'none') visible++; });
+    return visible;
+  }
+
+  function updateCount() {
+    const n = countVisible();
+    wordCountEl.textContent = n + ' từ';
+  }
+
+  // Unit filter
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const unit = btn.dataset.unit;
+      document.querySelectorAll('.unit-section').forEach(sec => {
+        if (unit === 'all' || sec.dataset.unit === unit) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+      searchInput.value = '';
+      document.querySelectorAll('tbody tr').forEach(r => r.style.display = '');
+      noResults.classList.remove('show');
+      updateCount();
+    });
+  });
+
+  // Quiz mode
+  quizBtn.addEventListener('click', () => {
+    quizMode = !quizMode;
+    document.body.classList.toggle('hide-vi', quizMode);
+    quizBtn.classList.toggle('on', quizMode);
+    quizBtn.textContent = quizMode ? '👁️ Hiện nghĩa tiếng Việt' : '🙈 Ẩn nghĩa tiếng Việt (ôn tập)';
+    // Reset revealed
+    document.querySelectorAll('.word-vi').forEach(el => el.classList.remove('revealed'));
+  });
+
+  // Click to reveal
+  document.addEventListener('click', e => {
+    if (quizMode && e.target.classList.contains('word-vi')) {
+      e.target.classList.toggle('revealed');
+    }
+  });
+
+  // Search
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    let anyVisible = false;
+
+    document.querySelectorAll('.unit-section').forEach(sec => {
+      // Respect unit filter
+      if (sec.classList.contains('hidden')) return;
+      sec.querySelectorAll('tbody tr').forEach(row => {
+        const en = row.querySelector('.word-en')?.textContent.toLowerCase() || '';
+        const vi = row.querySelector('.word-vi')?.textContent.toLowerCase() || '';
+        const ex = row.querySelector('.word-ex')?.textContent.toLowerCase() || '';
+        const match = !q || en.includes(q) || vi.includes(q) || ex.includes(q);
+        row.style.display = match ? '' : 'none';
+        if (match) anyVisible = true;
+      });
+    });
+
+    noResults.classList.toggle('show', !anyVisible && q);
+    updateCount();
+  });
+
+  updateCount();
+</script>
+</body>
+</html>
