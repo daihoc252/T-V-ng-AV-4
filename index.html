@@ -292,15 +292,147 @@
     th:nth-child(3), td:nth-child(3) { display: none; }
     td { padding: 10px 12px; }
   }
+
+  /* ===== Mode switch ===== */
+  .mode-switch {
+    display: flex; justify-content: center; gap: 6px;
+    padding: 14px 16px 0; background: white;
+  }
+  .mode-btn {
+    padding: 10px 26px; border: none; border-radius: 12px 12px 0 0;
+    font-family: 'Baloo 2', sans-serif; font-size: 1.05rem; font-weight: 700;
+    background: #eef0f5; color: #4b5563; cursor: pointer; transition: all .2s;
+  }
+  .mode-btn:hover { background: #e2e6ef; }
+  .mode-btn.active { background: #4338ca; color: white; }
+
+  /* ===== Grammar ===== */
+  .g-nav { gap: 6px; }
+  .g-nav-btn {
+    padding: 7px 14px; border-radius: 999px; border: 2px solid #c7d2fe;
+    background: white; color: #3730a3; font-family: 'Nunito', sans-serif;
+    font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all .2s;
+  }
+  .g-nav-btn:hover, .g-nav-btn.active { background: #4338ca; border-color: #4338ca; color: white; }
+  .g-nav-test { border-color: #1e1e2e; color: #1e1e2e; }
+  .g-nav-test:hover, .g-nav-test.active { background: #1e1e2e; border-color: #1e1e2e; }
+
+  .g-main { padding-top: 28px; }
+  .g-card {
+    background: var(--card); border-radius: 16px; box-shadow: var(--shadow);
+    border: 1px solid var(--border); margin-bottom: 28px; overflow: hidden;
+  }
+  .g-card[hidden] { display: none; }
+  .g-head {
+    display: flex; align-items: center; gap: 14px; padding: 18px 22px;
+    background: var(--cbg); border-bottom: 1px solid var(--border);
+  }
+  .g-num {
+    flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--c); color: white; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.15rem;
+  }
+  .g-head h2 { font-family: 'Baloo 2', sans-serif; font-size: 1.3rem; line-height: 1.2; color: var(--c); }
+  .g-head p { font-size: 0.88rem; color: #4b5563; font-weight: 600; }
+  .g-body { padding: 20px 22px; display: grid; gap: 18px; line-height: 1.6; font-size: 0.95rem; }
+  .g-body em { color: #6b7280; font-style: normal; font-size: 0.85em; }
+
+  .g-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .g-col { border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .g-col h3 { font-size: 1rem; font-weight: 800; color: var(--c); }
+  .g-col h3 small { font-weight: 600; color: #6b7280; }
+  .g-key { background: var(--cbg); border-radius: 8px; padding: 8px 12px; }
+
+  .g-formula { list-style: none; display: grid; gap: 6px; }
+  .g-formula li {
+    font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem;
+    background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 12px;
+  }
+  .g-formula li span { display: inline-block; width: 18px; font-weight: 800; color: var(--c); }
+  .g-mono { font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; }
+
+  .g-ex, .g-list, .g-rule ul { padding-left: 20px; display: grid; gap: 4px; }
+  .g-ex b, .g-combine b, .g-table b { color: var(--c); }
+  .g-signal { font-size: 0.88rem; }
+
+  .g-tips { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 12px 16px; display: grid; gap: 6px; }
+  .g-timeline { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .g-time { background: var(--c); color: white; font-weight: 800; border-radius: 6px; padding: 2px 10px; margin-right: 6px; display: inline-block; }
+
+  .g-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  .g-table td { vertical-align: top; font-size: 0.88rem; }
+  .g-table tr:hover td { background: transparent; }
+  .g-shift td:nth-child(2) { color: #6b7280; width: 30px; text-align: center; }
+
+  .g-rules { display: grid; gap: 12px; }
+  .g-rule { display: flex; gap: 14px; align-items: flex-start; }
+  .g-tag {
+    flex: none; min-width: 64px; text-align: center; font-weight: 800; color: white;
+    background: var(--c); border-radius: 8px; padding: 4px 10px;
+  }
+  .g-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .g-chips span { background: var(--cbg); border: 1px solid var(--border); border-radius: 999px; padding: 4px 14px; font-size: 0.88rem; }
+  .g-chips b { color: var(--c); }
+  .g-combine { display: grid; gap: 10px; }
+  .g-combine > div { background: var(--cbg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; }
+  .g-combine p:first-child { color: #4b5563; }
+
+  /* Quiz */
+  .quiz { border-top: 1px dashed var(--border); padding: 18px 22px 22px; background: #fcfcfd; }
+  .quiz-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .quiz-top h4 { font-size: 1rem; font-weight: 800; }
+  .quiz-score { margin-left: auto; font-weight: 800; color: var(--c); }
+  .quiz-reset {
+    border: 1px solid var(--border); background: white; border-radius: 8px; padding: 5px 12px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.8rem; cursor: pointer; color: var(--text);
+  }
+  .quiz-reset:hover { background: #f3f4f6; }
+  .quiz-top h4 small { font-weight: 600; color: #6b7280; font-size: 0.85rem; }
+  .quiz-count { font-size: 0.85rem; font-weight: 700; color: #374151; }
+  .quiz-count select { margin-left: 4px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border); font-family: 'Nunito', sans-serif; font-weight: 700; }
+  .q-opt b { color: #6b7280; margin-right: 2px; }
+  .quiz-result { margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: var(--cbg); border: 1px solid var(--border); font-weight: 800; color: var(--c); text-align: center; }
+  .quiz-result[hidden] { display: none; }
+  .g-test .quiz { border-top: none; }
+  .q { padding: 12px 0; border-bottom: 1px solid #f1f2f4; }
+  .q:last-child { border-bottom: none; }
+  .q-text { font-weight: 700; margin-bottom: 8px; }
+  .q-text .q-n { color: var(--c); margin-right: 6px; }
+  .q-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .q-opt {
+    padding: 7px 16px; border-radius: 8px; border: 2px solid var(--border); background: white;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; color: var(--text); transition: all .15s;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--c); }
+  .q-opt:disabled { cursor: default; }
+  .q-opt.right { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .q-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .q-why { margin-top: 8px; font-size: 0.86rem; color: #374151; background: #f1f5f9; border-radius: 8px; padding: 8px 14px; }
+  .q-why.ok::before { content: '✅ '; }
+  .q-why.no::before { content: '❌ '; }
+
+  @media (max-width: 700px) {
+    .g-compare { grid-template-columns: 1fr; }
+    .g-body, .quiz { padding-left: 16px; padding-right: 16px; }
+    .g-head h2 { font-size: 1.1rem; }
+    .g-rule { flex-direction: column; gap: 6px; }
+    .g-table th:nth-child(3), .g-table td:nth-child(3) { display: table-cell; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>📚 Personal Best B1 – Từ Vựng Ôn Tập</h1>
-  <p>Unit 7 – 12 · Có nghĩa tiếng Việt · Nhấn vào nghĩa để kiểm tra</p>
+  <h1>📚 Personal Best B1 – Ôn Tập Unit 7–12</h1>
+  <p id="headerSub">Từ vựng có nghĩa tiếng Việt · Nhấn vào nghĩa để kiểm tra</p>
 </header>
 
+<div class="mode-switch" role="tablist">
+  <button class="mode-btn active" data-mode="vocab" role="tab">📖 Từ vựng</button>
+  <button class="mode-btn" data-mode="grammar" role="tab">✍️ Ngữ pháp</button>
+</div>
+
+<div id="vocabView">
 <nav class="nav">
   <button class="nav-btn active" data-unit="all">Tất cả</button>
   <button class="nav-btn" data-unit="7">Unit 7 – City Living</button>
@@ -721,6 +853,295 @@
 </section>
 
 </main>
+</div><!-- /vocabView -->
+
+<!-- ========================= NGỮ PHÁP ========================= -->
+<div id="grammarView" hidden>
+<nav class="nav g-nav">
+  <button class="g-nav-btn active" data-g="all">Tất cả</button>
+  <button class="g-nav-btn" data-g="pp">Hiện tại HT vs Quá khứ đơn</button>
+  <button class="g-nav-btn" data-g="past">3 thì quá khứ</button>
+  <button class="g-nav-btn" data-g="usedto">Used to</button>
+  <button class="g-nav-btn" data-g="tooenough">Too / Enough</button>
+  <button class="g-nav-btn" data-g="articles">A / An / The</button>
+  <button class="g-nav-btn" data-g="relative">Mệnh đề quan hệ</button>
+  <button class="g-nav-btn" data-g="reported">Câu tường thuật</button>
+  <button class="g-nav-btn" data-g="passive">Câu bị động</button>
+  <button class="g-nav-btn" data-g="toving">To V / V-ing</button>
+  <button class="g-nav-btn g-nav-test" data-g="test">🎯 Kiểm tra tổng hợp</button>
+</nav>
+
+<main class="g-main">
+
+<!-- 1. Present Perfect vs Past Simple -->
+<article class="g-card" data-g="pp" style="--c:#3b5bdb;--cbg:#eef2ff">
+  <div class="g-head"><span class="g-num">1</span><div><h2>Present Perfect vs Past Simple</h2><p>Hiện tại hoàn thành và Quá khứ đơn</p></div></div>
+  <div class="g-body">
+    <div class="g-compare">
+      <div class="g-col">
+        <h3>Past Simple <small>(quá khứ đơn)</small></h3>
+        <p class="g-key">Hành động trong quá khứ, <b>bây giờ ĐÃ KẾT THÚC</b></p>
+        <ul class="g-formula">
+          <li><span>+</span> S + V2/Ved</li>
+          <li><span>−</span> S + didn't + V0</li>
+          <li><span>?</span> Did + S + V0?</li>
+        </ul>
+        <p class="g-signal"><b>Dấu hiệu:</b> in + năm, yesterday, last week/month, this morning, ago</p>
+        <ul class="g-ex">
+          <li>I <b>went</b> to primary school in 2015. <em>(giờ không còn học tiểu học nữa)</em></li>
+          <li>I <b>didn't play</b> soccer when I was a child. <em>(giờ đã lớn)</em></li>
+          <li><b>Did</b> you <b>buy</b> a book this morning?</li>
+        </ul>
+      </div>
+      <div class="g-col">
+        <h3>Present Perfect <small>(hiện tại hoàn thành)</small></h3>
+        <p class="g-key">Hành động bắt đầu trong quá khứ, <b>hiện tại VẪN CÒN</b> / còn liên quan</p>
+        <ul class="g-formula">
+          <li><span>+</span> S + have/has + V3 <em>(have = 've, has = 's)</em></li>
+          <li><span>−</span> S + haven't/hasn't + V3</li>
+          <li><span>?</span> Have/Has + S + V3?</li>
+        </ul>
+        <p class="g-signal"><b>Dấu hiệu:</b> for, since, already, yet, just, twice…</p>
+        <ul class="g-ex">
+          <li>I <b>have been</b> a university student since 2023. <em>(giờ vẫn là sinh viên)</em></li>
+          <li>I <b>have had</b> an iPhone for 2 months.</li>
+          <li>I <b>haven't seen</b> her for 5 months.</li>
+          <li>They <b>have already passed</b> the exam.</li>
+          <li>She <b>hasn't finished</b> it yet.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="g-tips">
+      <p>💡 <b>since</b> + mốc thời gian (since 2023, since Monday) · <b>for</b> + khoảng thời gian (for 2 months, for 5 years)</p>
+      <p>💡 <b>already</b> dùng trong câu khẳng định · <b>yet</b> dùng trong câu phủ định / câu hỏi</p>
+      <p>💡 <b>been to</b> = đã đi và đã về rồi: <i>I have been to Paris twice.</i><br>
+         <b>gone to</b> = đã đi, chưa về: <i>He has gone to the swimming pool. He hasn't come back yet.</i></p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="pp"></div>
+</article>
+
+<!-- 2. Past tenses -->
+<article class="g-card" data-g="past" style="--c:#dc2626;--cbg:#fff5f5">
+  <div class="g-head"><span class="g-num">2</span><div><h2>Past Simple · Past Continuous · Past Perfect</h2><p>Ba thì quá khứ</p></div></div>
+  <div class="g-body">
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>Thì</th><th>Cách dùng</th><th>Cấu trúc</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td><b>Past Simple</b></td><td>Hành động đã xảy ra và kết thúc trong quá khứ, có thời gian xác định.</td><td class="g-mono">(+) S + V2/ed<br>(−) S + did not + V1<br>(?) Did + S + V1?</td><td><i>I visited my grandparents yesterday.</i></td></tr>
+          <tr><td><b>Past Continuous</b></td><td>Hành động đang diễn ra tại một thời điểm trong quá khứ; hoặc hành động dài bị hành động khác xen vào.</td><td class="g-mono">(+) S + was/were + V-ing<br>(−) S + was/were not + V-ing<br>(?) Was/Were + S + V-ing?</td><td><i>I was watching TV when she called.</i></td></tr>
+          <tr><td><b>Past Perfect</b></td><td>Hành động xảy ra <b>trước</b> một hành động khác trong quá khứ.</td><td class="g-mono">(+) S + had + V3<br>(−) S + had not + V3<br>(?) Had + S + V3?</td><td><i>She had left before I arrived.</i></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g-tips">
+      <p>💡 Có <b>2 hành động trong quá khứ</b>: việc xảy ra <b>trước</b> dùng Past Perfect, việc xảy ra <b>sau</b> dùng Past Simple.</p>
+      <div class="g-timeline">
+        <div><span class="g-time">5h</span> have dinner → <b>Past Perfect</b> (trước)</div>
+        <div><span class="g-time">6h</span> study English → <b>Past Simple</b> (sau)</div>
+      </div>
+      <p>→ I <b>had eaten</b> dinner before I <b>studied</b> English.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="past"></div>
+</article>
+
+<!-- 3. Used to -->
+<article class="g-card" data-g="usedto" style="--c:#b45309;--cbg:#fffbeb">
+  <div class="g-head"><span class="g-num">3</span><div><h2>Used to</h2><p>Đã từng (trước đây thường làm, bây giờ không còn)</p></div></div>
+  <div class="g-body">
+    <ul class="g-formula">
+      <li><span>+</span> S + used to + V0</li>
+      <li><span>−</span> S + didn't use to + V0 <em>(use không có -d)</em></li>
+      <li><span>?</span> Did + S + use to + V0? <em>(use không có -d)</em></li>
+    </ul>
+    <ul class="g-ex">
+      <li>I <b>used to wet</b> the bed when I was three.</li>
+      <li>She <b>didn't use to borrow</b> money from the bank.</li>
+      <li><b>Did</b> they <b>use to lend</b> you money?</li>
+    </ul>
+    <div class="g-compare">
+      <div class="g-col">
+        <h3>Past Simple</h3>
+        <p><i>I went shopping yesterday.</i></p>
+        <p>→ Một hành động trong quá khứ. Ngày mai vẫn có thể đi tiếp.</p>
+      </div>
+      <div class="g-col">
+        <h3>Used to</h3>
+        <p><i>I used to wet the bed.</i></p>
+        <p>→ Thói quen trong quá khứ, <b>bây giờ chắc chắn không còn</b>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="usedto"></div>
+</article>
+
+<!-- 4. Too / Enough -->
+<article class="g-card" data-g="tooenough" style="--c:#15803d;--cbg:#f0fdf4">
+  <div class="g-head"><span class="g-num">4</span><div><h2>Too / Enough</h2><p>Quá / Đủ</p></div></div>
+  <div class="g-body">
+    <div class="g-compare">
+      <div class="g-col">
+        <h3>Với tính từ</h3>
+        <p><b>too</b> đứng <b>trước</b> tính từ, <b>enough</b> đứng <b>sau</b> tính từ</p>
+        <ul class="g-ex">
+          <li>It's <b>too hot</b>. <em>(nóng quá)</em></li>
+          <li>It's <b>hot enough</b>. <em>(đủ nóng)</em></li>
+        </ul>
+      </div>
+      <div class="g-col">
+        <h3>Với danh từ</h3>
+        <p>Luôn đứng <b>trước</b> danh từ</p>
+        <ul class="g-ex">
+          <li><b>too much</b> water <em>(danh từ không đếm được)</em></li>
+          <li><b>too many</b> bags <em>(danh từ đếm được)</em></li>
+          <li><b>enough</b> money, <b>enough</b> cars <em>(dùng được cho cả hai)</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="tooenough"></div>
+</article>
+
+<!-- 5. Articles -->
+<article class="g-card" data-g="articles" style="--c:#9333ea;--cbg:#faf5ff">
+  <div class="g-head"><span class="g-num">5</span><div><h2>A / An / The / Không mạo từ</h2><p>Mạo từ</p></div></div>
+  <div class="g-body">
+    <div class="g-rules">
+      <div class="g-rule"><span class="g-tag">The</span>
+        <ul>
+          <li>Vật được <b>nhắc lại lần 2</b>: <i>I saw an elephant in the zoo. <b>The</b> elephant is big.</i></li>
+          <li>Vật <b>duy nhất</b>: <i>the sun, the moon</i>. So sánh nhất: <i>the best</i>. Số thứ tự: <i>the first</i>.</li>
+          <li><b>Nhạc cụ</b>: <i>play the piano, the guitar</i></li>
+        </ul>
+      </div>
+      <div class="g-rule"><span class="g-tag">A / An</span>
+        <ul>
+          <li>Một vật <b>chưa xác định</b>, danh từ đếm được số ít.</li>
+          <li><b>an</b> + nguyên âm (an apple, an elephant). <b>a</b> + phụ âm (a book, a car).</li>
+        </ul>
+      </div>
+      <div class="g-rule"><span class="g-tag">Ø</span>
+        <ul>
+          <li>Không điền khi danh từ <b>không đếm được</b> và <b>chưa xác định</b>: <i>Water is important.</i></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="articles"></div>
+</article>
+
+<!-- 6. Relative clauses -->
+<article class="g-card" data-g="relative" style="--c:#c2410c;--cbg:#fff7ed">
+  <div class="g-head"><span class="g-num">6</span><div><h2>Relative Clauses</h2><p>Mệnh đề quan hệ: who / which / where / when / that</p></div></div>
+  <div class="g-body">
+    <div class="g-chips">
+      <span><b>WHO</b> người</span>
+      <span><b>WHICH</b> vật</span>
+      <span><b>WHERE</b> nơi chốn</span>
+      <span><b>WHEN</b> thời gian</span>
+      <span><b>THAT</b> thay được tất cả, <u>trừ</u> câu có dấu phẩy</span>
+    </div>
+    <div class="g-combine">
+      <div><p>He has a girlfriend. His girlfriend is an American.</p><p>→ He has a girlfriend <b>WHO</b> is an American.</p></div>
+      <div><p>I bought a new phone. My new phone is Apple.</p><p>→ I bought a new phone <b>WHICH</b> is Apple.</p></div>
+      <div><p>Trump bought a new company. Trump is the US President.</p><p>→ Trump, <b>WHO</b> is the US President, bought a new company.</p></div>
+    </div>
+    <div class="g-tips">
+      <p>⚠️ <b>Câu có dấu phẩy</b>: thông tin ai cũng biết và có thể lược bỏ. Khi đó <b>tuyệt đối không dùng THAT</b>.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="relative"></div>
+</article>
+
+<!-- 7. Reported speech -->
+<article class="g-card" data-g="reported" style="--c:#0e7490;--cbg:#ecfeff">
+  <div class="g-head"><span class="g-num">7</span><div><h2>Reported Speech</h2><p>Câu tường thuật: lùi thì, đổi chủ ngữ</p></div></div>
+  <div class="g-body">
+    <div class="g-combine">
+      <div><p>"I buy you a new toy," my mom said.</p>
+        <p>→ My mom <b>said</b> (that) <b>she bought me</b> a new toy.</p>
+        <p>→ My mom <b>told me</b> (that) <b>she bought me</b> a new toy.</p></div>
+    </div>
+    <div class="g-table-wrap">
+      <table class="g-table g-shift">
+        <thead><tr><th>Lời nói trực tiếp</th><th></th><th>Tường thuật (lùi 1 thì)</th></tr></thead>
+        <tbody>
+          <tr><td>buy <em>(hiện tại đơn)</em></td><td>→</td><td><b>bought</b></td></tr>
+          <tr><td>will buy</td><td>→</td><td><b>would buy</b></td></tr>
+          <tr><td>bought <em>(quá khứ đơn)</em></td><td>→</td><td><b>had bought</b></td></tr>
+          <tr><td>have bought</td><td>→</td><td><b>had bought</b></td></tr>
+          <tr><td>had bought</td><td>→</td><td><b>had bought</b> <em>(giữ nguyên)</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g-tips">
+      <p>💡 Nhớ <b>đổi chủ ngữ (người)</b> và <b>lùi thì động từ</b>: I → she/he, you → me/him/her…</p>
+      <p>💡 <b>said</b> (that) + mệnh đề · <b>told + người</b> (that) + mệnh đề</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="reported"></div>
+</article>
+
+<!-- 8. Passive -->
+<article class="g-card" data-g="passive" style="--c:#be185d;--cbg:#fdf2f8">
+  <div class="g-head"><span class="g-num">8</span><div><h2>Passive Voice</h2><p>Câu bị động: to be + V3</p></div></div>
+  <div class="g-body">
+    <ul class="g-formula"><li><span>=</span> S + <b>to be</b> (chia theo thì) + <b>V3</b> (+ by O)</li></ul>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>Thì</th><th>Chủ động</th><th>Bị động</th></tr></thead>
+        <tbody>
+          <tr><td>Hiện tại đơn</td><td>I wash the dishes.</td><td>The dishes <b>are washed</b> by me.</td></tr>
+          <tr><td>Quá khứ đơn</td><td>He did the homework.</td><td>The homework <b>was done</b> by him.</td></tr>
+          <tr><td>Tương lai đơn</td><td>She will bake a cake.</td><td>A cake <b>will be baked</b> by her.</td></tr>
+          <tr><td>Hiện tại tiếp diễn</td><td>They are building a house.</td><td>A house <b>is being built</b> by them.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="passive"></div>
+</article>
+
+<!-- 9. To V / V-ing -->
+<article class="g-card" data-g="toving" style="--c:#4f46e5;--cbg:#eef2ff">
+  <div class="g-head"><span class="g-num">9</span><div><h2>To V hay V-ing</h2><p>Động từ nguyên mẫu có to hay danh động từ</p></div></div>
+  <div class="g-body">
+    <div class="g-compare">
+      <div class="g-col">
+        <h3>To + V</h3>
+        <ul class="g-list">
+          <li>Sau từ chỉ <b>nguyện vọng, mong muốn, ý chí, quyết định, kế hoạch</b>: want, wish, decide, intend, plan…<br><i>want to go home, wish to eat</i></li>
+          <li>Sau từ chỉ <b>cố gắng, nỗ lực</b>: try, manage (xoay sở), afford (chi trả)<br><i>try to study, manage to leave, afford to travel</i></li>
+          <li>Cấu trúc <b>It's + adj + to V</b><br><i>It is difficult to pass the test.</i></li>
+        </ul>
+      </div>
+      <div class="g-col">
+        <h3>V-ing</h3>
+        <ul class="g-list">
+          <li>Sau từ chỉ <b>cảm xúc yêu thích, ghét</b>: enjoy, don't mind, can't stand…<br><i>I enjoy sleeping. I can't stand looking at him.</i></li>
+          <li><b>Đứng đầu câu</b> làm chủ ngữ<br><i>Swimming is good for you.</i></li>
+          <li>Sau <b>giới từ</b> in/on/at/about/for…<br><i>I am good at painting.</i></li>
+        </ul>
+      </div>
+    </div>
+    <div class="g-tips">
+      <p>⚠️ <b>like/love + V-ing</b> nhưng <b>would like/love + to V</b></p>
+      <p>⚠️ <b>look forward to + V-ing</b> (to ở đây là giới từ)</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="toving"></div>
+</article>
+
+<!-- Test -->
+<article class="g-card g-test" data-g="test" style="--c:#1e1e2e;--cbg:#f3f4f6" hidden>
+  <div class="g-head"><span class="g-num">🎯</span><div><h2>Kiểm tra tổng hợp</h2><p>Đề ngẫu nhiên trộn tất cả chủ điểm, giống đề thi trắc nghiệm</p></div></div>
+  <div class="quiz" data-quiz="test"></div>
+</article>
+
+</main>
+</div><!-- /grammarView -->
 
 <script>
   const quizBtn = document.getElementById('quizToggle');
@@ -801,6 +1222,267 @@
   });
 
   updateCount();
+
+  /* ================= CHẾ ĐỘ: TỪ VỰNG / NGỮ PHÁP ================= */
+  const vocabView = document.getElementById('vocabView');
+  const grammarView = document.getElementById('grammarView');
+  const headerSub = document.getElementById('headerSub');
+
+  function setMode(mode) {
+    const g = mode === 'grammar';
+    vocabView.hidden = g;
+    grammarView.hidden = !g;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    headerSub.textContent = g
+      ? '9 chủ điểm ngữ pháp · Công thức, ví dụ và bài tập trắc nghiệm'
+      : 'Từ vựng có nghĩa tiếng Việt · Nhấn vào nghĩa để kiểm tra';
+    history.replaceState(null, '', g ? '#ngu-phap' : location.pathname + location.search);
+  }
+  document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+  /* ================= LỌC CHỦ ĐIỂM NGỮ PHÁP ================= */
+  document.querySelectorAll('.g-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.g-nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const key = btn.dataset.g;
+      document.querySelectorAll('.g-card').forEach(card => {
+        card.hidden = key === 'all' ? card.dataset.g === 'test' : card.dataset.g !== key;
+      });
+      if (key === 'test') renderQuiz(document.querySelector('[data-quiz="test"]'));
+      window.scrollTo({ top: grammarView.offsetTop, behavior: 'smooth' });
+    });
+  });
+
+  /* ================= BÀI TẬP ================= */
+  /* ---------- Trắc nghiệm: [câu hỏi, đáp án đúng, [đáp án sai], giải thích] ---------- */
+  const QUIZ = {
+    pp: [
+      ['I ___ to Paris twice.', 'have been', ['went', 'was going'], 'Trải nghiệm tính đến hiện tại (twice) → Present Perfect. "been to" = đã đi và đã về.'],
+      ['I ___ to primary school in 2015.', 'went', ['have gone', 'have been going'], '"in + năm" → Past Simple, việc đã kết thúc.'],
+      ['She hasn\'t finished it ___.', 'yet', ['already', 'since'], '"yet" dùng trong câu phủ định / câu hỏi.'],
+      ['I have been a student ___ 2023.', 'since', ['for', 'in'], '"since" + mốc thời gian (2023).'],
+      ['I have had this phone ___ 2 months.', 'for', ['since', 'ago'], '"for" + khoảng thời gian (2 months).'],
+      ['They have ___ passed the exam.', 'already', ['yet', 'ago'], '"already" dùng trong câu khẳng định.'],
+      ['He has ___ to the swimming pool. He hasn\'t come back yet.', 'gone', ['been', 'went'], '"gone to" = đã đi và chưa về.'],
+      ['Did you ___ a book this morning?', 'buy', ['bought', 'have bought'], 'Câu hỏi quá khứ đơn: Did + S + V0?'],
+      ['We ___ each other since we were children.', 'have known', ['knew', 'know'], '"since" → Present Perfect: have + V3 (know → known).'],
+      ['I ___ her last week.', 'met', ['have met', 'have meet'], '"last week" → Past Simple.'],
+      ['___ you ever eaten sushi?', 'Have', ['Did', 'Do'], 'Câu hỏi Present Perfect: Have/Has + S + V3? ("eaten" là V3).'],
+      ['She ___ in Hanoi for ten years, and she still lives there.', 'has lived', ['lived', 'lives'], 'Bắt đầu trong quá khứ, hiện tại vẫn còn (still lives) → Present Perfect.'],
+      ['My father ___ smoking two years ago.', 'stopped', ['has stopped', 'stops'], '"ago" → Past Simple.'],
+      ['I\'ve just ___ my homework.', 'finished', ['finish', 'finishing'], 'have/has + just + V3.'],
+      ['Have you finished your project ___?', 'yet', ['already', 'since'], 'Câu hỏi → yet.'],
+      ['When ___ you start learning English?', 'did', ['have', 'has'], 'Câu hỏi với "When" về thời điểm trong quá khứ → Past Simple (did).'],
+    ],
+    past: [
+      ['I ___ TV when she called.', 'was watching', ['watched', 'had watched'], 'Hành động đang diễn ra (dài) thì bị hành động khác xen vào → Past Continuous.'],
+      ['She ___ before I arrived.', 'had left', ['left', 'was leaving'], 'Việc xảy ra trước một việc khác trong quá khứ → Past Perfect.'],
+      ['I had eaten dinner before I ___ English.', 'studied', ['had studied', 'have studied'], 'Việc xảy ra sau → Past Simple.'],
+      ['I ___ my grandparents yesterday.', 'visited', ['have visited', 'was visit'], '"yesterday": thời gian xác định trong quá khứ → Past Simple.'],
+      ['___ they playing football at 5 p.m. yesterday?', 'Were', ['Did', 'Had'], 'Hỏi việc đang diễn ra tại một thời điểm trong quá khứ: Was/Were + S + V-ing?'],
+      ['While I ___ dinner, the phone rang.', 'was cooking', ['cooked', 'had cooked'], '"While" + hành động đang diễn ra → Past Continuous.'],
+      ['When I got to the station, the train ___.', 'had left', ['leaves', 'has left'], 'Tàu rời đi TRƯỚC khi tôi đến → Past Perfect.'],
+      ['They ___ football when it started to rain.', 'were playing', ['played', 'had played'], 'Hành động đang diễn ra thì trời mưa xen vào → Past Continuous.'],
+      ['I didn\'t ___ to the party last night.', 'go', ['went', 'gone'], 'didn\'t + V0.'],
+      ['By the time we arrived, the film ___.', 'had started', ['started', 'starts'], 'Phim bắt đầu trước khi chúng tôi đến → Past Perfect.'],
+      ['What ___ you doing at 8 p.m. last night?', 'were', ['did', 'had'], 'Past Continuous: What + were + S + V-ing?'],
+      ['She ___ never seen snow before she visited Japan.', 'had', ['has', 'was'], 'Trước một việc trong quá khứ → had + V3.'],
+      ['He ___ his leg while he was skiing.', 'broke', ['was breaking', 'had broken'], 'Hành động ngắn xen vào hành động đang diễn ra → Past Simple.'],
+      ['I was sleeping when the phone ___.', 'rang', ['was ringing', 'had rung'], 'Hành động ngắn xen vào → Past Simple (ring → rang).'],
+      ['After she ___ her homework, she went to bed.', 'had done', ['was doing', 'does'], '"After" + việc xảy ra trước → Past Perfect.'],
+    ],
+    usedto: [
+      ['I ___ wet the bed when I was three.', 'used to', ['use to', 'was used to'], 'Câu khẳng định: S + used to + V0.'],
+      ['She didn\'t ___ borrow money from the bank.', 'use to', ['used to', 'using to'], 'Sau "didn\'t", "use" không có -d.'],
+      ['Did they ___ lend you money?', 'use to', ['used to', 'uses to'], 'Câu hỏi: Did + S + use to + V0? ("use" không có -d).'],
+      ['He used to ___ soccer every day.', 'play', ['playing', 'played'], 'used to + V nguyên mẫu.'],
+      ['Câu nào nghĩa là "trước đây có, bây giờ không còn"?', 'I used to smoke.', ['I smoked yesterday.', 'I have smoked.'], '"used to": thói quen trong quá khứ, bây giờ không còn.'],
+      ['There ___ be a cinema here, but now it\'s a supermarket.', 'used to', ['use to', 'was used'], 'Trước đây có, bây giờ không còn → used to + V0.'],
+      ['My grandfather used to ___ a lot of books.', 'read', ['reading', 'reads'], 'used to + V nguyên mẫu.'],
+      ['___ you use to live in Da Nang?', 'Did', ['Do', 'Were'], 'Câu hỏi: Did + S + use to + V0?'],
+      ['I didn\'t use to ___ coffee, but now I love it.', 'like', ['liked', 'liking'], 'didn\'t use to + V0.'],
+      ['We ___ to the beach every summer when I was a kid.', 'used to go', ['use to go', 'used to going'], 'Thói quen trong quá khứ: used to + V0.'],
+      ['She ___ have long hair, but now it\'s short.', 'used to', ['uses to', 'is used to'], 'Trước đây tóc dài, bây giờ không → used to.'],
+      ['Câu nào diễn tả thói quen trong quá khứ, bây giờ KHÔNG còn?', 'I used to go to the cinema every week.', ['I went to the cinema yesterday.', 'I go to the cinema every week.'], 'used to + V0 = trước đây thường làm, bây giờ không còn.'],
+    ],
+    tooenough: [
+      ['It\'s ___ hot to go out.', 'too', ['enough', 'too much'], '"too" đứng trước tính từ.'],
+      ['He isn\'t tall ___ to play basketball.', 'enough', ['too', 'too much'], '"enough" đứng sau tính từ.'],
+      ['I don\'t have ___ money to buy a car.', 'enough', ['too many', 'too'], '"enough" đứng trước danh từ (đếm được hoặc không).'],
+      ['There are too ___ bags in the car.', 'many', ['much', 'enough'], '"bags" đếm được → too many.'],
+      ['Don\'t drink too ___ coffee.', 'much', ['many', 'enough'], '"coffee" không đếm được → too much.'],
+      ['This bag is ___ heavy for me to carry.', 'too', ['enough', 'many'], '"too" + tính từ: quá nặng.'],
+      ['Are you old ___ to drive?', 'enough', ['too', 'much'], 'Tính từ + enough: đủ tuổi.'],
+      ['There isn\'t ___ time to finish the test.', 'enough', ['too', 'many'], '"enough" + danh từ.'],
+      ['I ate too ___ cake.', 'much', ['many', 'enough'], '"cake" ở đây không đếm được → too much.'],
+      ['There are too ___ people here.', 'many', ['much', 'enough'], '"people" đếm được → too many.'],
+      ['The water isn\'t warm ___ to swim in.', 'enough', ['too', 'much'], 'Tính từ + enough.'],
+      ['He speaks ___ quickly. I can\'t understand him.', 'too', ['enough', 'much'], '"too" + trạng từ: nói quá nhanh.'],
+      ['Do we have ___ chairs for everyone?', 'enough', ['too', 'too much'], '"enough" + danh từ đếm được.'],
+      ['Câu nào đúng?', 'She is clever enough to solve it.', ['She is enough clever to solve it.', 'She is too clever enough to solve it.'], '"enough" đứng SAU tính từ.'],
+    ],
+    articles: [
+      ['I saw ___ elephant in the zoo.', 'an', ['a', 'the'], 'Chưa xác định + "elephant" bắt đầu bằng nguyên âm → an.'],
+      ['I saw an elephant. ___ elephant was very big.', 'The', ['An', 'A'], 'Vật được nhắc lại lần 2 → the.'],
+      ['___ sun rises in the east.', 'The', ['A', 'Ø (không điền)'], 'Vật duy nhất → the.'],
+      ['She plays ___ guitar very well.', 'the', ['a', 'Ø (không điền)'], 'Nhạc cụ → the.'],
+      ['___ water is important for life.', 'Ø (không điền)', ['The', 'A'], 'Không đếm được và nói chung (chưa xác định) → không điền.'],
+      ['He is ___ best student in my class.', 'the', ['a', 'Ø (không điền)'], 'So sánh nhất → the.'],
+      ['I bought ___ new book yesterday.', 'a', ['an', 'the'], 'Chưa xác định, "new" bắt đầu bằng phụ âm → a.'],
+      ['She is ___ honest person.', 'an', ['a', 'the'], '"honest" có h câm, đọc bắt đầu bằng nguyên âm → an.'],
+      ['He is ___ university student.', 'a', ['an', 'the'], '"university" đọc /juː/ (phụ âm) → a.'],
+      ['___ moon is very bright tonight.', 'The', ['A', 'Ø (không điền)'], 'Vật duy nhất → the.'],
+      ['I need ___ umbrella.', 'an', ['a', 'the'], '"umbrella" bắt đầu bằng nguyên âm → an.'],
+      ['This is ___ first time I\'ve been here.', 'the', ['a', 'Ø (không điền)'], 'Số thứ tự (the first) → the.'],
+      ['I don\'t like ___ milk.', 'Ø (không điền)', ['the', 'a'], 'Không đếm được, nói chung → không điền.'],
+      ['I have a cat and a dog. ___ cat is black.', 'The', ['A', 'Ø (không điền)'], 'Nhắc lại lần 2 → the.'],
+      ['Can you play ___ piano?', 'the', ['a', 'Ø (không điền)'], 'Nhạc cụ → the.'],
+    ],
+    relative: [
+      ['He has a girlfriend ___ is American.', 'who', ['which', 'where'], 'Thay cho người → who.'],
+      ['I bought a phone ___ is very expensive.', 'which', ['who', 'when'], 'Thay cho vật → which.'],
+      ['This is the town ___ I was born.', 'where', ['which', 'when'], 'Nơi chốn → where.'],
+      ['I remember the day ___ we first met.', 'when', ['where', 'who'], 'Thời gian → when.'],
+      ['Trump, ___ is the US President, bought a new company.', 'who', ['that', 'which'], 'Có dấu phẩy → KHÔNG dùng that; người → who.'],
+      ['Hanoi, ___ is the capital of Vietnam, is very busy.', 'which', ['that', 'who'], 'Có dấu phẩy → không dùng that; thay cho vật/nơi làm chủ ngữ → which.'],
+      ['The man ___ lives next door is a doctor.', 'who', ['which', 'where'], 'Người → who.'],
+      ['The book ___ I bought yesterday is interesting.', 'which', ['who', 'where'], 'Vật → which.'],
+      ['This is the restaurant ___ we had dinner last night.', 'where', ['which', 'when'], 'Nơi chốn (ăn tối ở đó) → where.'],
+      ['2020 was the year ___ I started university.', 'when', ['where', 'which'], 'Thời gian → when.'],
+      ['My mother, ___ is a teacher, loves reading.', 'who', ['that', 'which'], 'Có dấu phẩy + người → who (không dùng that).'],
+      ['The dog ___ bit me was very big.', 'which', ['who', 'where'], 'Con vật → which.'],
+      ['Da Lat, ___ I spent my holiday, is beautiful.', 'where', ['that', 'when'], 'Nơi chốn, có dấu phẩy → where.'],
+      ['Câu nào SAI?', 'My father, that is a doctor, works hard.', ['My father, who is a doctor, works hard.', 'The man that is a doctor works hard.'], 'Câu có dấu phẩy không được dùng THAT.'],
+    ],
+    reported: [
+      ['"I buy you a new toy," my mom said. → My mom said that she ___ me a new toy.', 'bought', ['buys', 'would bought'], 'Hiện tại đơn lùi về quá khứ đơn: buy → bought.'],
+      ['"I will call you," he said. → He said that he ___ me.', 'would call', ['will call', 'would called'], 'will → would + V0.'],
+      ['"I have finished," she said. → She said that she ___.', 'had finished', ['has finished', 'finished'], 'have + V3 → had + V3.'],
+      ['"I bought a car," he said. → He said that he ___ a car.', 'had bought', ['bought', 'has bought'], 'Quá khứ đơn → quá khứ hoàn thành.'],
+      ['My mom ___ me that she was tired.', 'told', ['said', 'say'], '"told" + người; "said" không đi trực tiếp với người.'],
+      ['"I am tired," she said. → She said that she ___ tired.', 'was', ['is', 'were'], 'am/is → was.'],
+      ['"I can swim," he said. → He said that he ___ swim.', 'could', ['can', 'could to'], 'can → could.'],
+      ['"We are watching TV," they said. → They said that they ___ TV.', 'were watching', ['are watching', 'watched'], 'are + V-ing → were + V-ing.'],
+      ['"I like you," he told me. → He told me that he ___ me.', 'liked', ['likes', 'like'], 'Hiện tại đơn → quá khứ đơn.'],
+      ['"I will help you," Lan said to me. → Lan told me that she ___ me.', 'would help', ['will help', 'helps'], 'will → would; "you" → "me".'],
+      ['"I don\'t know," Tom said. → Tom said that he ___ know.', 'didn\'t', ['doesn\'t', 'don\'t'], 'don\'t → didn\'t.'],
+      ['She ___ that she was hungry.', 'said', ['told', 'tell'], 'Không có tân ngữ chỉ người → said.'],
+      ['"I love my job," Nam said. → Nam said that ___ loved ___ job.', 'he / his', ['I / my', 'he / my'], 'Đổi ngôi: I → he, my → his.'],
+    ],
+    passive: [
+      ['I wash the dishes. → The dishes ___ by me.', 'are washed', ['were washed', 'is washed'], 'Hiện tại đơn, chủ ngữ số nhiều → are + V3.'],
+      ['He did the homework. → The homework ___ by him.', 'was done', ['is done', 'was did'], 'Quá khứ đơn → was/were + V3.'],
+      ['She will bake a cake. → A cake ___ by her.', 'will be baked', ['will baked', 'will be bake'], 'Tương lai đơn → will be + V3.'],
+      ['They are building a house. → A house ___ by them.', 'is being built', ['is built', 'was being built'], 'Hiện tại tiếp diễn → is/are being + V3.'],
+      ['People speak English all over the world. → English ___ all over the world.', 'is spoken', ['is speaking', 'speaks'], 'Hiện tại đơn bị động: is + V3 (speak → spoken).'],
+      ['Someone has stolen my bike. → My bike ___.', 'has been stolen', ['has stolen', 'was being stolen'], 'Hiện tại hoàn thành → has/have been + V3.'],
+      ['They built this bridge in 1990. → This bridge ___ in 1990.', 'was built', ['is built', 'built'], 'Quá khứ đơn → was + V3.'],
+      ['The letters ___ every morning.', 'are delivered', ['deliver', 'are delivering'], 'Thư không tự giao → bị động, hiện tại đơn: are + V3.'],
+      ['This song ___ by many people.', 'is loved', ['loves', 'is loving'], 'Bị động hiện tại đơn: is + V3.'],
+      ['The new hospital ___ next year.', 'will be opened', ['will open by', 'is opened'], '"next year" → will be + V3.'],
+      ['My car ___ at the moment.', 'is being repaired', ['is repairing', 'repaired'], '"at the moment" → is being + V3.'],
+      ['The windows ___ yesterday.', 'were cleaned', ['was cleaned', 'cleaned'], 'Chủ ngữ số nhiều + quá khứ → were + V3.'],
+      ['Mai wrote this letter. → This letter ___ by Mai.', 'was written', ['was wrote', 'is written'], 'write → written (V3).'],
+    ],
+    toving: [
+      ['I want ___ home.', 'to go', ['going', 'go'], '"want" (mong muốn) + to V.'],
+      ['I enjoy ___ on Sundays.', 'sleeping', ['to sleep', 'sleep'], '"enjoy" (yêu thích) + V-ing.'],
+      ['It is difficult ___ the test.', 'to pass', ['passing', 'pass'], 'It\'s + adj + to V.'],
+      ['I am good at ___.', 'painting', ['to paint', 'paint'], 'Sau giới từ (at) → V-ing.'],
+      ['___ is good for your health.', 'Swimming', ['Swim', 'To swimming'], 'Đứng đầu câu làm chủ ngữ → V-ing.'],
+      ['I look forward to ___ you.', 'seeing', ['see', 'to see'], 'look forward to + V-ing.'],
+      ['I would like ___ a coffee.', 'to have', ['having', 'have'], 'would like + to V.'],
+      ['We can\'t afford ___ abroad this year.', 'to travel', ['travelling', 'travel'], '"afford" (chi trả) + to V.'],
+      ['I can\'t stand ___ at him.', 'looking', ['to look', 'look'], '"can\'t stand" (ghét) + V-ing.'],
+      ['She decided ___ abroad.', 'to study', ['studying', 'study'], '"decide" (quyết định) + to V.'],
+      ['I don\'t mind ___ late.', 'working', ['to work', 'work'], '"don\'t mind" + V-ing.'],
+      ['They plan ___ a new house.', 'to buy', ['buying', 'buy'], '"plan" (kế hoạch) + to V.'],
+      ['He is interested in ___ photos.', 'taking', ['to take', 'take'], 'Sau giới từ (in) → V-ing.'],
+      ['He managed ___ the door.', 'to open', ['opening', 'open'], '"manage" (xoay sở) + to V.'],
+      ['It\'s important ___ enough water.', 'to drink', ['drinking', 'drink'], 'It\'s + adj + to V.'],
+      ['Thank you for ___ me.', 'helping', ['to help', 'help'], 'Sau giới từ (for) → V-ing.'],
+      ['I would love ___ you again.', 'to see', ['seeing', 'see'], 'would love + to V.'],
+    ],
+  };
+
+  const shuffle = arr => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const norm = s => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim();
+  const blank = s => esc(s).replace('___', '<u class="q-blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>');
+
+  function pickItems(key, count) {
+    return key === 'test' ? shuffle(Object.values(QUIZ).flat()).slice(0, count) : shuffle(QUIZ[key]);
+  }
+
+  function renderQuiz(box) {
+    const key = box.dataset.quiz;
+    const isTest = key === 'test';
+    const total = Object.values(QUIZ).flat().length;
+    const testCount = +(box.dataset.count || 20);
+    const items = pickItems(key, testCount);
+    let answered = 0, correct = 0;
+
+    box.innerHTML = `
+      <div class="quiz-top">
+        <h4>📝 Trắc nghiệm <small>${items.length} câu</small></h4>
+        ${isTest ? `<label class="quiz-count">Số câu:
+          <select>${[10, 20, 30, 50, total].map(n => `<option value="${n}" ${n === testCount ? 'selected' : ''}>${n === total ? 'Tất cả (' + n + ')' : n}</option>`).join('')}</select></label>` : ''}
+        <span class="quiz-score">0/${items.length}</span>
+        <button class="quiz-reset" type="button">↻ Xáo đề mới</button>
+      </div>
+      ${items.map(([q, ans, wrong], i) => `
+        <div class="q" data-i="${i}">
+          <div class="q-text"><span class="q-n">${i + 1}.</span>${esc(q).replace('___', '<u class="q-blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</div>
+          <div class="q-opts">${shuffle([ans, ...wrong]).map((o, k) => `<button class="q-opt" type="button"><b>${'ABC'[k]}.</b> <span>${esc(o)}</span></button>`).join('')}</div>
+        </div>`).join('')}
+      <div class="quiz-result" hidden></div>`;
+
+    const score = box.querySelector('.quiz-score');
+    const result = box.querySelector('.quiz-result');
+    box.querySelector('.quiz-reset').addEventListener('click', () => renderQuiz(box));
+    box.querySelector('.quiz-count select')?.addEventListener('change', e => {
+      box.dataset.count = e.target.value;
+      renderQuiz(box);
+    });
+
+    box.querySelectorAll('.q').forEach(qEl => {
+      const [, ans, , why] = items[+qEl.dataset.i];
+      qEl.addEventListener('click', e => {
+        const btn = e.target.closest('.q-opt');
+        if (!btn || btn.disabled) return;
+        const val = b => b.querySelector('span').textContent;
+        const ok = val(btn) === ans;
+        qEl.querySelectorAll('.q-opt').forEach(b => {
+          b.disabled = true;
+          if (val(b) === ans) b.classList.add('right');
+        });
+        if (!ok) btn.classList.add('wrong');
+        const w = document.createElement('div');
+        w.className = 'q-why ' + (ok ? 'ok' : 'no');
+        w.textContent = (ok ? '' : 'Đáp án: ' + ans + '. ') + why;
+        qEl.appendChild(w);
+        answered++; if (ok) correct++;
+        score.textContent = `${correct}/${items.length}`;
+        if (answered === items.length) {
+          const pct = Math.round(correct / items.length * 100);
+          result.hidden = false;
+          result.textContent = pct === 100 ? `🎉 Xuất sắc! Đúng hết ${correct}/${items.length} câu.`
+            : pct >= 80 ? `👏 Rất tốt! Đúng ${correct}/${items.length} câu (${pct}%).`
+            : pct >= 50 ? `💪 Khá! Đúng ${correct}/${items.length} câu (${pct}%). Xem lại các câu sai nhé.`
+            : `📖 Đúng ${correct}/${items.length} câu (${pct}%). Đọc lại lý thuyết rồi xáo đề mới nhé.`;
+        }
+      });
+    });
+  }
+
+  document.querySelectorAll('.quiz').forEach(renderQuiz);
+
+  if (location.hash === '#ngu-phap') setMode('grammar');
 </script>
 </body>
 </html>
